@@ -30,9 +30,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY resources ./resources
-COPY vite.config.js tailwind.config.js postcss.config.js jsconfig.json ./
-# El build necesita vendor/ (app.js importa Ziggy desde vendor/tightenco/ziggy y
-# Tailwind escanea las vistas de paginación de Laravel dentro de vendor/).
+COPY vite.config.js tailwind.config.js postcss.config.js ./
+# Tailwind escanea las vistas de paginación de Laravel dentro de vendor/.
 COPY --from=vendor /app/vendor ./vendor
 RUN npm run build
 
