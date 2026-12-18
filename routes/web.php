@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\ContactController;
 use App\Support\FirmContent;
 use App\Support\Sitemap;
 use Illuminate\Support\Facades\Route;
@@ -31,10 +30,3 @@ Route::get('/sitemap.xml', function () {
         'Content-Type' => 'application/xml; charset=UTF-8',
     ]);
 })->name('sitemap');
-
-// Captación de consultas. PÚBLICA y de escritura: limitador `contacto` (por minuto,
-// por día/IP y por correo) + honeypot en el controlador frenan bots sin molestar
-// a un humano que corrige y reenvía.
-Route::post('/contacto', [ContactController::class, 'store'])
-    ->middleware('throttle:contacto')
-    ->name('contacto.store');

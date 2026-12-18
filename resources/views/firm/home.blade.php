@@ -1,7 +1,8 @@
 @extends('layouts.firm')
 
 @section('content')
-    <div class="min-h-screen bg-sv-fondo font-sans text-sv-navy-800 antialiased scroll-smooth">
+    <div class="min-h-screen bg-sv-fondo font-sans text-sv-navy-800 antialiased scroll-smooth pb-20 sm:pb-0">
+        @include('firm.partials.reading-thread')
         @include('firm.partials.header')
         @include('firm.partials.hero')
         @include('firm.partials.clients')
@@ -17,5 +18,6 @@
         @include('firm.partials.faq')
         @include('firm.partials.contact')
         @include('firm.partials.footer')
+        @include('firm.partials.mobile-bar')
     </div>
 @endsection

@@ -23,6 +23,7 @@ export default {
                     700: '#26365a',
                     600: '#33477099',
                 },
+                'sv-navy-logo': '#2f3a4c',
                 'sv-fondo': '#f7f5f1',
                 'sv-bronce': '#b49372',
                 'sv-bronce-texto': '#7d5f41',

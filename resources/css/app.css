@@ -1,3 +1,116 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .display-xl {
+        font-family: theme('fontFamily.serif');
+        font-size: clamp(2.75rem, 7vw, 6rem);
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        font-weight: 500;
+    }
+
+    .display-lg {
+        font-family: theme('fontFamily.serif');
+        font-size: clamp(2.25rem, 4.5vw, 4rem);
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+        font-weight: 500;
+    }
+
+    .display-md {
+        font-family: theme('fontFamily.serif');
+        font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+        line-height: 1.1;
+        font-weight: 500;
+    }
+
+    .texto-contorno {
+        color: transparent;
+        -webkit-text-stroke: 1.5px currentColor;
+    }
+
+    @supports not (-webkit-text-stroke: 1px) {
+        .texto-contorno {
+            color: currentColor;
+        }
+    }
+
+    .panel-textura {
+        background-color: #141d33;
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+            radial-gradient(circle at 18% 20%, rgba(180, 147, 114, 0.12), transparent 55%),
+            radial-gradient(circle at 85% 80%, #1e2b45, transparent 60%);
+    }
+
+    .area-row {
+        background-image: linear-gradient(to right, #ffffff, #ffffff);
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+        transition: background-size 0.35s ease;
+    }
+
+    .area-row:hover,
+    .area-row:focus-visible {
+        background-size: 100% 100%;
+    }
+
+    .area-row:hover .area-title,
+    .area-row:focus-visible .area-title {
+        color: transparent;
+        -webkit-text-stroke: 1.25px #1e2b45;
+    }
+}
+
+html.js [data-reveal] {
+    opacity: 0;
+    translate: 0 16px;
+    transition: opacity 0.55s ease, translate 0.55s ease;
+}
+
+html.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.reading-thread { display: none; }
+@media (min-width: 1280px) {
+    html.js .reading-thread {
+        display: block;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: max(16px, calc((100vw - 72rem) / 2 - 32px));
+        width: 1px;
+        background: theme('colors.sv-filete');
+        pointer-events: none;
+        z-index: 30;
+    }
+}
+
+#reading-thread-fill {
+    height: calc(var(--progreso, 0) * 100%);
+}
+
+#reading-thread-dot {
+    top: calc(var(--progreso, 0) * 100%);
+}
+
+#site-header.is-compact {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js [data-reveal] {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+
+    .area-row {
+        transition: none;
+    }
+}

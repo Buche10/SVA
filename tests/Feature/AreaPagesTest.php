@@ -29,6 +29,12 @@ class AreaPagesTest extends TestCase
                 '<link rel="canonical" href="https://svaconsultores.com/areas/'.$area['url_slug'].'">',
                 $html
             );
+            $this->assertStringNotContainsString('<form', $html);
+
+            preg_match_all('/href="([^"]*wa\.me[^"]*)"/', $html, $waLinks);
+            $this->assertNotEmpty($waLinks[1]);
+            $decodedAll = implode(' ', array_map('rawurldecode', $waLinks[1]));
+            $this->assertStringContainsString($area['title'], $decodedAll);
 
             foreach ($area['items'] as $item) {
                 $this->assertStringContainsString(e($item), $html);
@@ -38,13 +44,6 @@ class AreaPagesTest extends TestCase
                 $this->assertStringContainsString(e($faq['q']), $html);
                 $this->assertStringContainsString(e($faq['a']), $html);
             }
-
-            $this->assertMatchesRegularExpression(
-                '/<option value="'.preg_quote($area['slug'], '/').'"[^>]*selected>/',
-                $html
-            );
-            $this->assertMatchesRegularExpression('/<a[^>]*min-h-\[44px\][^>]*>Inicio<\/a>/', $html);
-            $this->assertMatchesRegularExpression('/<a[^>]*min-h-\[44px\][^>]*>Áreas<\/a>/', $html);
         }
     }
 
@@ -72,7 +71,5 @@ class AreaPagesTest extends TestCase
             $sitemap->assertSee("<loc>{$fullUrl}</loc>", false);
             $this->assertStringContainsString("/areas/{$area['url_slug']}", $homeHtml);
         }
-
-        $this->assertSame(7, substr_count($homeHtml, 'Ver el área'));
     }
 }
