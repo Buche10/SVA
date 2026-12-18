@@ -42,7 +42,9 @@ Para que funcione en ambos casos, `bootstrap/app.php` confía en los rangos priv
 
 `CloudflareIps::RANGES` se usa en ambos puntos (`trustProxies` y `UseCloudflareClientIp`). Si Cloudflare publica cambios en `https://www.cloudflare.com/ips-v4` o `https://www.cloudflare.com/ips-v6`, actualiza `app/Support/CloudflareIps.php`.
 
-**Comprobación posterior al despliegue:** envía el formulario desde un teléfono con datos móviles (sin wifi) y confirma en la base de datos que `leads.ip_address` corresponde a la IP pública del teléfono y **no** a un rango de Cloudflare.
+## Contacto
+
+El sitio no tiene formulario; el contacto es por WhatsApp. La tabla `leads` se conserva con el historial.
 
 ## IndexNow (aviso a buscadores tras desplegar)
 
@@ -63,7 +65,3 @@ No lo agregues a `docker/entrypoint.sh`: el entrypoint se ejecuta en cada reinic
 
 - Si `APP_URL` no empieza por `https://` o apunta a `localhost` / `127.0.0.1`, el comando termina con código `1` sin enviar ninguna petición.
 - Si IndexNow responde con un error HTTP o falla la conexión, el comando informa el error con código `1`, pero el despliegue ya quedó publicado.
-
-## Reenvío al CRM
-
-Las variables `UALDO_LEADS_URL` y `UALDO_LEADS_SECRET` deben estar configuradas en Coolify para reenviar las consultas al CRM de Ualdo. Si falta alguna de las dos, las consultas se guardan igualmente en la base de datos local, pero no llegan al CRM.

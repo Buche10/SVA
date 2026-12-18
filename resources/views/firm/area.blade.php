@@ -13,45 +13,42 @@
 ])
 
 @section('content')
-    <div class="min-h-screen bg-sv-fondo font-sans text-sv-navy-800 antialiased scroll-smooth">
+    <div class="min-h-screen bg-sv-fondo font-sans text-sv-navy-800 antialiased scroll-smooth pb-20 sm:pb-0">
+        @include('firm.partials.reading-thread')
         @include('firm.partials.header')
 
-        <section class="bg-sv-fondo py-16 md:py-24 border-b border-sv-filete">
+        <section class="panel-textura text-white pt-32 pb-20 md:py-32">
             <div class="mx-auto max-w-5xl px-6">
-                <nav class="text-xs font-semibold uppercase tracking-widest text-sv-tinta-suave mb-6" aria-label="Ruta de navegación">
-                    <a href="{{ route('home') }}" class="inline-flex items-center min-h-[44px] hover:text-sv-bronce-texto transition">Inicio</a>
-                    <span class="mx-2 text-sv-filete">/</span>
-                    <a href="{{ route('home') }}#areas" class="inline-flex items-center min-h-[44px] hover:text-sv-bronce-texto transition">Áreas</a>
-                    <span class="mx-2 text-sv-filete">/</span>
-                    <span class="text-sv-bronce-texto">{{ $area['title'] }}</span>
+                <nav class="text-xs font-semibold uppercase tracking-widest text-white/70 mb-6" aria-label="Ruta de navegación">
+                    <a href="{{ route('home') }}" class="inline-flex items-center min-h-[44px] hover:text-sv-bronce transition">Inicio</a>
+                    <span class="mx-2 text-white/30">/</span>
+                    <a href="{{ route('home') }}#areas" class="inline-flex items-center min-h-[44px] hover:text-sv-bronce transition">Áreas</a>
+                    <span class="mx-2 text-white/30">/</span>
+                    <span class="text-sv-bronce">{{ $area['title'] }}</span>
                 </nav>
 
-                <h1 class="font-sans font-extrabold tracking-tight leading-[0.98] text-4xl md:text-6xl text-sv-navy-800 max-w-4xl">
-                    {{ $area['h1'] }}
-                </h1>
+                <h1 class="display-xl text-white max-w-4xl">{{ $area['h1'] }}</h1>
 
-                <p class="mt-6 text-lg text-sv-tinta-suave max-w-3xl leading-relaxed">
-                    {{ $area['intro'] }}
-                </p>
+                <p class="mt-6 text-lg text-white/80 max-w-3xl leading-relaxed">{{ $area['intro'] }}</p>
 
-                <div class="mt-8">
-                    <a href="#contacto" class="inline-flex items-center justify-center rounded-boton bg-sv-bronce px-8 py-4 font-semibold text-sv-navy-800 hover:opacity-90 transition">
-                        Agendar consulta
+                <div class="mt-10">
+                    <a href="{{ \App\Support\WhatsApp::link($area['title']) }}" target="_blank" rel="noopener"
+                       class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 font-semibold text-sv-navy-900 hover:opacity-90 transition focus-visible:ring-2 ring-sv-bronce ring-offset-2">
+                        @include('firm.icons.whatsapp', ['class' => 'w-5 h-5'])
+                        <span>Consultar por WhatsApp</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <section class="bg-white py-20 border-b border-sv-filete">
+        <section class="bg-white py-24 border-b border-sv-filete">
             <div class="mx-auto max-w-5xl px-6">
                 <p class="text-sv-bronce-texto font-semibold tracking-widest uppercase text-xs">Servicios</p>
-                <h2 class="font-sans font-extrabold tracking-tight leading-[0.95] text-3xl md:text-4xl mt-3 mb-10 text-sv-navy-800">
-                    Qué hacemos
-                </h2>
+                <h2 class="display-lg text-sv-navy-800 mt-3 mb-10">Qué hacemos</h2>
                 <div class="grid gap-5 sm:grid-cols-2">
-                    @foreach ($area['items'] as $item)
-                        <div class="rounded-tarjeta border border-sv-filete bg-white p-6 flex items-start gap-3">
-                            <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-sv-bronce"></span>
+                    @foreach ($area['items'] as $index => $item)
+                        <div class="rounded-tarjeta border border-sv-filete bg-white p-6 flex items-baseline gap-4">
+                            <span class="font-serif text-xl text-sv-bronce-texto shrink-0">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
                             <p class="text-sv-navy-800 font-medium leading-relaxed">{{ $item }}</p>
                         </div>
                     @endforeach
@@ -59,17 +56,18 @@
             </div>
         </section>
 
-        <section class="bg-sv-fondo py-20 border-b border-sv-filete">
+        <section class="bg-sv-fondo py-24 border-b border-sv-filete">
             <div class="mx-auto max-w-3xl px-6">
                 <p class="text-sv-bronce-texto font-semibold tracking-widest uppercase text-xs">Dudas frecuentes</p>
-                <h2 class="font-sans font-extrabold tracking-tight leading-[0.95] text-3xl md:text-4xl mt-3 mb-10 text-sv-navy-800">
-                    Preguntas frecuentes
-                </h2>
+                <h2 class="display-lg text-sv-navy-800 mt-3 mb-10">Preguntas frecuentes</h2>
                 <div class="space-y-3">
-                    @foreach ($area['faqs'] as $faq)
+                    @foreach ($area['faqs'] as $index => $faq)
                         <details class="group rounded-tarjeta border border-sv-filete bg-white overflow-hidden" @if ($loop->first) open @endif>
-                            <summary class="list-none cursor-pointer w-full px-6 py-5 flex items-center justify-between text-left hover:bg-sv-fondo transition [&::-webkit-details-marker]:hidden">
-                                <span class="font-sans font-bold text-lg text-sv-navy-800 pr-4">{{ $faq['q'] }}</span>
+                            <summary class="min-h-[44px] list-none cursor-pointer w-full px-6 py-5 flex items-center justify-between text-left hover:bg-sv-fondo transition [&::-webkit-details-marker]:hidden">
+                                <span class="flex items-baseline gap-4 pr-4">
+                                    <span class="font-serif text-base text-sv-bronce-texto shrink-0">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="font-sans font-bold text-lg text-sv-navy-800">{{ $faq['q'] }}</span>
+                                </span>
                                 <svg class="w-5 h-5 text-sv-bronce-texto shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7" />
                                 </svg>
@@ -86,12 +84,10 @@
             </div>
         </section>
 
-        <section class="bg-white py-20 border-b border-sv-filete">
+        <section class="bg-white py-24 border-b border-sv-filete">
             <div class="mx-auto max-w-5xl px-6">
                 <p class="text-sv-bronce-texto font-semibold tracking-widest uppercase text-xs">Práctica integral</p>
-                <h2 class="font-sans font-extrabold tracking-tight leading-[0.95] text-3xl md:text-4xl mt-3 mb-8 text-sv-navy-800">
-                    Otras áreas
-                </h2>
+                <h2 class="display-lg text-sv-navy-800 mt-3 mb-8">Otras áreas</h2>
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($otherAreas as $other)
                         <a href="{{ route('areas.show', $other['url_slug']) }}"
@@ -103,7 +99,8 @@
             </div>
         </section>
 
-        @include('firm.partials.contact', ['preselectedArea' => $area['slug']])
+        @include('firm.partials.contact')
         @include('firm.partials.footer')
+        @include('firm.partials.mobile-bar')
     </div>
 @endsection

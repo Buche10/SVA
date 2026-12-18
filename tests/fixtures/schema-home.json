@@ -6,10 +6,10 @@
             "@id": "https://svaconsultores.com/#firma",
             "name": "Santamaría Velasco & Asociados",
             "alternateName": "Santamaría Velasco & Aso.",
-            "description": "Firma de abogados en Ambato con cobertura nacional: protección de datos (LOPDP), DPO externo, derecho digital, gobernanza de IA, empresas y cooperativas.",
+            "description": "Firma de abogados en Ecuador, con sede en Ambato y cobertura nacional: protección de datos (LOPDP), DPO externo, derecho digital, IA, empresas y cooperativas.",
             "url": "https://svaconsultores.com/",
             "image": "https://svaconsultores.com/branding/og-image.jpg",
-            "logo": "https://svaconsultores.com/branding/sv-logo.svg",
+            "logo": "https://svaconsultores.com/branding/sv-logo-oficial.png",
             "telephone": "+593 98 466 8399",
             "slogan": "Soluciones legales e informáticas",
             "areaServed": {
@@ -191,7 +191,7 @@
                     "name": "¿Dónde están ubicados y atienden a nivel nacional?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Estamos en Ambato, Ecuador, y brindamos cobertura nacional. Puede agendar una consulta desde el formulario de contacto del sitio."
+                        "text": "Estamos en Ambato, Ecuador, y brindamos cobertura nacional. Puede escribirnos por WhatsApp al +593 98 466 8399."
                     }
                 }
             ]

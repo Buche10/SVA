@@ -17,8 +17,8 @@ return [
 
     'seo' => [
         'site_name' => 'Santamaría Velasco & Asociados',
-        'title' => 'Abogados en Ambato, Ecuador | Santamaría Velasco & Asociados',
-        'description' => 'Firma de abogados en Ambato con cobertura nacional: protección de datos (LOPDP), DPO externo, derecho digital, gobernanza de IA, empresas y cooperativas.',
+        'title' => 'Abogados en Ecuador | Santamaría Velasco & Asociados',
+        'description' => 'Firma de abogados en Ecuador, con sede en Ambato y cobertura nacional: protección de datos (LOPDP), DPO externo, derecho digital, IA, empresas y cooperativas.',
         'google_site_verification' => env('GOOGLE_SITE_VERIFICATION'),
         'same_as' => [],
     ],
@@ -245,7 +245,12 @@ return [
         'cta' => 'Cotizar un proyecto',
     ],
 
-    'clients' => [],
+    'clients' => [
+        [
+            'name' => 'Cooperativa El Sagrario',
+            'logo' => '/branding/clients/el-sagrario.png',
+        ],
+    ],
 
     'advisory' => [
         [
@@ -308,22 +313,6 @@ return [
         ],
     ],
 
-    'matter_types' => [
-        ['value' => 'civil', 'label' => 'Derecho Civil'],
-        ['value' => 'laboral', 'label' => 'Derecho Laboral'],
-        ['value' => 'empresarial', 'label' => 'Derecho Empresarial y Societario'],
-        ['value' => 'datos', 'label' => 'Protección de Datos y Privacidad'],
-        ['value' => 'digital', 'label' => 'Derecho de la Economía Digital'],
-        ['value' => 'ia', 'label' => 'Gobernanza y Derecho de la IA'],
-        ['value' => 'seps', 'label' => 'Sector Financiero Popular y Solidario'],
-        ['value' => 'constitucional', 'label' => 'Derecho Constitucional'],
-        ['value' => 'administrativo', 'label' => 'Derecho Administrativo'],
-        ['value' => 'asesoria_empresas', 'label' => 'Asesoría a Empresas (Igualas)'],
-        ['value' => 'asesoria_politica', 'label' => 'Asesoría Política y Gestión Pública'],
-        ['value' => 'software', 'label' => 'Software a medida'],
-        ['value' => 'otro', 'label' => 'Otro / Consulta general'],
-    ],
-
     'contact' => [
         'city' => 'Ambato, Ecuador',
         'coverage' => 'Cobertura nacional',
@@ -355,7 +344,7 @@ return [
         ],
         [
             'q' => '¿Dónde están ubicados y atienden a nivel nacional?',
-            'a' => 'Estamos en Ambato, Ecuador, y brindamos cobertura nacional. Puede agendar una consulta desde el formulario de contacto del sitio.',
+            'a' => 'Estamos en Ambato, Ecuador, y brindamos cobertura nacional. Puede escribirnos por WhatsApp al +593 98 466 8399.',
         ],
     ],
 ];

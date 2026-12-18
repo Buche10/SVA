@@ -3,11 +3,14 @@
 namespace Tests\Feature;
 
 use App\Support\FirmContent;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
 {
-    public function test_home_renders_full_seo_html_from_server(): void
+    use RefreshDatabase;
+
+    public function test_home_renders_full_seo_html_without_form(): void
     {
         config(['app.url' => 'https://svaconsultores.com']);
         $firm = app(FirmContent::class)->all();
@@ -19,48 +22,50 @@ class HomePageTest extends TestCase
 
         $this->assertStringContainsString('<title>'.e($firm['seo']['title']).'</title>', $html);
         $this->assertSame(1, substr_count($html, '<h1'));
-        $this->assertStringContainsString('para la era', $html);
-        $this->assertStringContainsString('datos.', $html);
-        $this->assertStringContainsString('Firma de abogados en Ambato · Cobertura nacional', $html);
+        $this->assertMatchesRegularExpression('/<h1[^>]*class="[^"]*display-xl[^"]*"/', $html);
+        $this->assertStringContainsString('Soluciones legales y tecnológicas', $html);
+        $this->assertSame(1, substr_count($html, 'Soluciones legales y tecnológicas'));
+        $this->assertStringContainsString('Abogados en Ecuador · Sede en Ambato', $html);
         $this->assertStringContainsString('<link rel="canonical" href="https://svaconsultores.com/">', $html);
-        $this->assertStringContainsString('<span>Menú</span>', $html);
+        $this->assertStringContainsString('id="contacto"', $html);
+        $this->assertStringContainsString('aria-label="Acciones rápidas"', $html);
+        $this->assertStringContainsString('/branding/clients/el-sagrario', $html);
+        $this->assertStringContainsString('alt="Cooperativa El Sagrario"', $html);
+        $this->assertStringContainsString('<div id="reading-thread" class="reading-thread" aria-hidden="true">', $html);
+        $this->assertStringNotContainsString('lg:block', $html);
+        $this->assertMatchesRegularExpression('/<h2[^>]*class="[^"]*display-md[^"]*"[^>]*>.*?LOPDP/s', $html);
+        $this->assertMatchesRegularExpression('/<script type="module" src="[^"]*app-[^"]*\.js"/', $html);
+        $this->assertStringContainsString('Próximamente', $html);
 
-        foreach (['Años de experiencia', 'Agenda tu', 'Cuéntanos', 'Escríbenos', 'Puedes'] as $forbidden) {
+        $appCss = file_get_contents(resource_path('css/app.css'));
+        $this->assertStringContainsString('.reading-thread { display: none; }', $appCss);
+        $this->assertMatchesRegularExpression('/@media\s*\(min-width:\s*1280px\)\s*\{[^}]*html\.js\s+\.reading-thread/s', $appCss);
+        $this->assertStringNotContainsString("classList.remove('hidden')", file_get_contents(resource_path('js/reading-thread.js')));
+
+        foreach ([
+            ['01', 'Áreas de práctica'],
+            ['02', 'Software'],
+            ['03', 'El equipo'],
+            ['04', 'Asesoría'],
+            ['05', 'Preguntas'],
+            ['06', 'Contacto'],
+        ] as [$num, $label]) {
+            $this->assertStringContainsString($num, $html);
+            $this->assertStringContainsString($label, $html);
+        }
+
+        $progressJs = resource_path('js/progress.js');
+        $this->assertFileExists($progressJs);
+        $this->assertStringContainsString('export function progress(', file_get_contents($progressJs));
+
+        foreach (['<form', '_token', 'name="email"', 'Diagnóstico LOPDP', 'Agendar diagnóstico'] as $forbidden) {
             $this->assertStringNotContainsString($forbidden, $html);
         }
 
-        preg_match('/<section id="inicio".*?<\/section>/s', $html, $heroMatch);
-        $this->assertStringNotContainsString('15 años', $heroMatch[0]);
-
-        foreach ($firm['practice_areas'] as $area) {
-            $this->assertStringContainsString(e($area['title']), $html);
-        }
-
-        foreach ($firm['team'] as $member) {
-            $this->assertStringContainsString(e($member['name']), $html);
-        }
-
-        foreach ($firm['faqs'] as $faq) {
-            $this->assertStringContainsString(e($faq['a']), $html);
-        }
-
-        $this->assertStringContainsString('Información actualizada al <time datetime="'.$firm['updated_at'].'">', $html);
-        $this->assertStringContainsString('Cotizar un proyecto', $html);
-        $this->assertStringContainsString('https://svaconsultores.com/?area=software#contacto', $html);
-        $this->assertSame(7, substr_count($html, '<span>Ver servicios</span>'));
-        $this->assertStringNotContainsString('Confían en nosotros', $html);
-        $this->assertStringNotContainsString('#clientes', $html);
-
-        preg_match('/<section id="equipo".*?<\/section>/s', $html, $teamMatch);
-        $this->assertStringContainsString('px-6 pt-6', $teamMatch[0]);
-        $this->assertStringContainsString('bg-sv-bronce', $teamMatch[0]);
-        $this->assertStringContainsString('aspect-square', $teamMatch[0]);
-        $this->assertStringContainsString('rounded-tarjeta', $teamMatch[0]);
-
-        preg_match_all('/href="([^"]*\?area=[^"]*)"/', $html, $areaLinks);
-        $this->assertNotEmpty($areaLinks[1]);
-        foreach ($areaLinks[1] as $href) {
-            $this->assertStringStartsWith('https://svaconsultores.com/?area=', $href);
+        preg_match_all('/href="([^"]*wa\.me[^"]*)"/', $html, $waLinks);
+        $this->assertNotEmpty($waLinks[1]);
+        foreach ($waLinks[1] as $waHref) {
+            $this->assertStringContainsString('?text=', $waHref);
         }
 
         $matches = [];
@@ -70,69 +75,15 @@ class HomePageTest extends TestCase
         $this->assertSame('https://schema.org', $decoded['@context']);
     }
 
-    public function test_hero_has_no_img_when_hero_photo_is_null(): void
+    public function test_post_contacto_is_not_allowed_and_does_not_create_leads(): void
     {
-        config(['firm.hero.photo' => null]);
-        $html = $this->get('/')->getContent();
+        $response = $this->post('/contacto', [
+            'first_name' => 'Test',
+            'email' => 'test@example.com',
+        ]);
 
-        $this->assertMatchesRegularExpression('/<section id="inicio".*?<\/section>/s', $html);
-        preg_match('/<section id="inicio".*?<\/section>/s', $html, $heroMatch);
-        $this->assertStringNotContainsString('<img', $heroMatch[0]);
-    }
-
-    public function test_area_query_param_preselects_only_valid_values_and_keeps_canonical(): void
-    {
-        config(['app.url' => 'https://svaconsultores.com']);
-
-        $valid = $this->get('/?area=datos');
-        $valid->assertStatus(200);
-        $valid->assertSee('<link rel="canonical" href="https://svaconsultores.com/">', false);
-        $valid->assertSee('<option value="datos" class="text-sv-navy-900" selected>Protección de Datos y Privacidad</option>', false);
-
-        foreach (['software', 'constitucional'] as $areaSlug) {
-            $areaResponse = $this->get('/?area='.$areaSlug);
-            $areaResponse->assertStatus(200);
-            $this->assertMatchesRegularExpression(
-                '/<option value="'.preg_quote($areaSlug, '/').'"[^>]*selected>/',
-                $areaResponse->getContent()
-            );
-        }
-
-        foreach (['xyz', '<script>'] as $invalidArea) {
-            $invalid = $this->get('/?area='.urlencode($invalidArea));
-            $invalid->assertStatus(200);
-            $invalidHtml = $invalid->getContent();
-            $this->assertStringNotContainsString('selected>', $invalidHtml);
-            $this->assertStringNotContainsString('<script>alert', $invalidHtml);
-            $this->assertStringNotContainsString('value="'.$invalidArea.'"', $invalidHtml);
-        }
-    }
-
-    public function test_clients_strip_renders_when_clients_are_configured(): void
-    {
-        $dir = public_path('branding/clients');
-        $logoFile = $dir.DIRECTORY_SEPARATOR.'test-client.png';
-        if (! is_dir($dir)) {
-            mkdir($dir, 0755, true);
-        }
-        file_put_contents($logoFile, 'png-placeholder');
-
-        try {
-            config([
-                'firm.clients' => [
-                    ['name' => 'Cliente Autorizado S.A.', 'logo' => '/branding/clients/test-client.png'],
-                ],
-            ]);
-
-            $response = $this->get('/');
-            $response->assertStatus(200);
-            $response->assertSee('Confían en nosotros');
-            $response->assertSee('alt="Cliente Autorizado S.A."', false);
-            $response->assertSee('#clientes', false);
-        } finally {
-            @unlink($logoFile);
-            @rmdir($dir);
-        }
+        $this->assertContains($response->getStatusCode(), [404, 405]);
+        $this->assertDatabaseCount('leads', 0);
     }
 
     public function test_google_site_verification_meta_is_conditional(): void
@@ -150,7 +101,6 @@ class HomePageTest extends TestCase
         $updatedAt = app(FirmContent::class)->all()['updated_at'];
 
         $response = $this->get('/sitemap.xml');
-
         $response->assertStatus(200);
         $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
         $response->assertSee("<lastmod>{$updatedAt}</lastmod>", false);
@@ -193,9 +143,6 @@ class HomePageTest extends TestCase
         $html = $response->getContent();
 
         $this->assertMatchesRegularExpression('/href="https:\/\/svaconsultores\.com\/build\/assets\/app-[^"]+\.css"/', $html);
-        $this->assertMatchesRegularExpression('/<summary[^>]*min-h-\[44px\][^>]*>.*?<span>Menú<\/span>/s', $html);
-        $this->assertMatchesRegularExpression('/<summary[^>]*min-h-\[44px\][^>]*>.*?<span>Ver servicios<\/span>/s', $html);
-        $this->assertMatchesRegularExpression('/<a[^>]*min-h-\[44px\][^>]*>.*?Ver el área/s', $html);
 
         preg_match_all('/(?:href|src)="([^"]+)"/', $html, $matches);
         $this->assertNotEmpty($matches[1]);

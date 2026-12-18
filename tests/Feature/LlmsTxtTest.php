@@ -17,7 +17,9 @@ class LlmsTxtTest extends TestCase
         $this->assertStringContainsString('Desarrollo de software a medida con cumplimiento legal', $llms);
         $this->assertStringContainsString("Última actualización: {$updatedAt}", $llms);
         $this->assertStringContainsString('Sitio: https://svaconsultores.com/', $llms);
-        $this->assertStringContainsString('Agende una consulta', $llms);
+        $this->assertStringContainsString('WhatsApp', $llms);
+        $this->assertStringNotContainsString('formulario', $llms);
+        $this->assertStringContainsString('Escríbanos por WhatsApp', $llms);
         $this->assertStringNotContainsString('Agenda una consulta', $llms);
 
         $robots = file_get_contents(public_path('robots.txt'));

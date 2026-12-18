@@ -10,7 +10,7 @@ class BrandTokensTest extends TestCase
 {
     public function test_firm_views_do_not_use_legacy_tokens_or_large_radii(): void
     {
-        $forbidden = ['sv-gold', 'sv-cream', 'rounded-full', 'rounded-xl', 'rounded-2xl'];
+        $forbidden = ['sv-gold', 'sv-cream', 'rounded-xl', 'rounded-2xl'];
 
         foreach ($this->allFirmViews() as $path => $content) {
             foreach ($forbidden as $token) {
@@ -32,7 +32,7 @@ class BrandTokensTest extends TestCase
 
     public function test_light_background_partials_do_not_use_text_sv_bronce_without_texto_suffix(): void
     {
-        $lightPartials = ['header', 'hero', 'differentiators', 'areas', 'team', 'cta', 'tools', 'ualdo', 'faq'];
+        $lightPartials = ['header', 'clients', 'differentiators', 'areas', 'team', 'cta', 'tools', 'ualdo', 'faq'];
 
         foreach ($lightPartials as $name) {
             $path = resource_path("views/firm/partials/{$name}.blade.php");
@@ -43,6 +43,15 @@ class BrandTokensTest extends TestCase
                 $content,
                 "Uso prohibido de text-sv-bronce sobre fondo claro en {$name}.blade.php"
             );
+        }
+    }
+
+    public function test_app_css_defines_editorial_classes(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+
+        foreach (['.display-xl', '.panel-textura', '.texto-contorno'] as $class) {
+            $this->assertStringContainsString($class, $css);
         }
     }
 

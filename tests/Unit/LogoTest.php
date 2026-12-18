@@ -6,15 +6,22 @@ use Tests\TestCase;
 
 class LogoTest extends TestCase
 {
-    public function test_provisional_svg_logo_uses_paths_and_is_under_2kb(): void
+    public function test_official_png_logos_exist_with_expected_dimensions(): void
     {
-        $path = public_path('branding/sv-logo.svg');
-        $this->assertFileExists($path);
+        $expected = [
+            'branding/sv-logo-oficial.png' => [999, 813],
+            'branding/sv-monograma.png' => [512, 512],
+            'branding/favicon-64.png' => [64, 64],
+        ];
 
-        $svg = file_get_contents($path);
-        $this->assertStringNotContainsString('<text', $svg);
-        $this->assertStringContainsString('<path', $svg);
-        $this->assertStringContainsString('aria-label', $svg);
-        $this->assertLessThan(2048, filesize($path));
+        foreach ($expected as $relative => [$width, $height]) {
+            $path = public_path($relative);
+            $this->assertFileExists($path);
+            [$actualW, $actualH] = getimagesize($path);
+            $this->assertSame($width, $actualW, "Ancho inesperado para {$relative}");
+            $this->assertSame($height, $actualH, "Alto inesperado para {$relative}");
+        }
+
+        $this->assertFileDoesNotExist(public_path('branding/sv-logo.svg'));
     }
 }

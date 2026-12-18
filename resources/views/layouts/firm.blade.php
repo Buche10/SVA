@@ -11,6 +11,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#1e2b45">
+        <link rel="icon" type="image/png" href="/branding/favicon-64.png">
+        <link rel="apple-touch-icon" href="/branding/sv-monograma.png">
 
         <title>{{ $pageTitle }}</title>
 
@@ -31,7 +33,7 @@
         <meta property="og:url" content="{{ $pageCanonical }}">
         <meta property="og:locale" content="es_EC">
         <meta property="og:image" content="{{ $ogImage }}">
-        <meta property="og:image:alt" content="Santamaría Velasco &amp; Asociados, abogados en Ambato, Ecuador">
+        <meta property="og:image:alt" content="Santamaría Velasco &amp; Asociados, abogados en Ecuador">
 
         {{-- Twitter --}}
         <meta name="twitter:card" content="summary_large_image">
@@ -46,7 +48,7 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=cormorant-garamond:500,600|source-sans-3:400,600,700,800&display=swap" rel="stylesheet" />
 
-        @vite(['resources/css/app.css'])
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
         @yield('content')

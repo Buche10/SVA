@@ -1,9 +1,15 @@
-<!-- Equipo -->
-<section id="equipo" class="bg-sv-fondo py-24 scroll-mt-20 border-t border-sv-filete">
+<!-- 03 · El equipo -->
+<section id="equipo" class="bg-sv-fondo py-24 md:py-32 scroll-mt-24 border-t border-sv-filete">
     <div class="mx-auto max-w-6xl px-6">
-        <div class="max-w-2xl mb-14">
-            <p class="text-sv-bronce-texto font-semibold tracking-widest uppercase text-xs">La firma</p>
-            <h2 class="font-sans font-extrabold tracking-tight leading-[0.95] text-4xl md:text-5xl mt-3 text-sv-navy-800">El equipo</h2>
+        <div class="max-w-2xl mb-14" data-reveal>
+            <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-sv-bronce-texto">
+                <span class="font-serif text-base">03</span>
+                <span class="w-10 h-px bg-sv-bronce" aria-hidden="true"></span>
+                <span>El equipo</span>
+            </div>
+            <h2 class="display-lg text-sv-navy-800 mt-4">
+                Socios <em class="italic text-sv-bronce-texto">fundadores</em>
+            </h2>
             <p class="mt-4 text-sv-tinta-suave leading-relaxed">
                 Un equipo que une trayectoria en litigio, docencia y economía digital con una visión
                 centrada en soluciones concretas y compromiso ético.
@@ -11,14 +17,14 @@
         </div>
         <div class="grid gap-8 md:grid-cols-3">
             @foreach ($firm['team'] as $p)
-                <article class="bg-white rounded-tarjeta border border-sv-filete overflow-hidden">
+                <article data-reveal class="bg-white rounded-tarjeta border border-sv-filete overflow-hidden">
                     <div class="relative bg-sv-fondo px-6 pt-6">
                         <div class="absolute inset-x-0 bottom-0 h-1/2 bg-sv-bronce"></div>
                         <img src="{{ $p['photo'] }}" alt="Foto de {{ $p['name'] }}, {{ $p['role'] }}" class="relative z-10 block aspect-square w-full object-cover object-center rounded-tarjeta" />
                     </div>
                     <div class="p-6">
-                        <h3 class="font-sans font-bold text-xl text-sv-navy-800">{{ $p['name'] }}</h3>
-                        <p class="text-sv-bronce-texto text-sm font-semibold mt-0.5">{{ $p['role'] }}</p>
+                        <p class="text-sv-bronce-texto text-xs font-semibold uppercase tracking-[0.15em]">{{ $p['role'] }}</p>
+                        <h3 class="font-serif text-2xl font-semibold text-sv-navy-800 mt-1.5">{{ $p['name'] }}</h3>
                         <ul class="mt-3 space-y-1">
                             @foreach ($p['creds'] as $c)
                                 <li class="text-xs text-sv-tinta-suave">{{ $c }}</li>

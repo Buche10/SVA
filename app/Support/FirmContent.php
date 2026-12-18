@@ -112,7 +112,6 @@ final class FirmContent
             'clients',
             'advisory',
             'team',
-            'matter_types',
             'contact',
             'faqs',
         ];
@@ -164,7 +163,6 @@ final class FirmContent
         $this->validateClients($firm['clients']);
         $this->validateItemGroup($firm['advisory'], ['slug', 'eyebrow', 'title'], 'items', 'advisory');
         $this->validateItemGroup($firm['team'], ['name', 'role', 'bio', 'photo', 'initials'], 'creds', 'team');
-        $this->validateSimpleList($firm['matter_types'], ['value', 'label'], 'matter_types');
         $this->validateSimpleList($firm['faqs'], ['q', 'a'], 'faqs');
         $this->validateContact($firm['contact']);
     }
@@ -335,7 +333,7 @@ final class FirmContent
             'description' => $firm['seo']['description'],
             'url' => $siteUrl,
             'image' => $siteUrl.'branding/og-image.jpg',
-            'logo' => $siteUrl.'branding/sv-logo.svg',
+            'logo' => $siteUrl.'branding/sv-logo-oficial.png',
             'telephone' => $firm['contact']['whatsapp'],
             'slogan' => 'Soluciones legales e informáticas',
             'areaServed' => ['@type' => 'Country', 'name' => 'Ecuador'],
