@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreContactRequest;
 use App\Models\Lead;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -20,7 +21,7 @@ class ContactController extends Controller
     {
         // Honeypot: un bot rellena todos los campos, un humano no ve este.
         if (filled($request->input('website'))) {
-            return back();
+            return redirect()->to(rtrim(url('/'), '/').'/#contacto')->with('contact_status', 'sent');
         }
 
         $lead = new Lead($request->validated());
@@ -37,7 +38,7 @@ class ContactController extends Controller
         // consulta ya quedó guardada localmente, así que nunca se pierde.
         app()->terminating(fn () => $this->forwardToCrm($lead));
 
-        return back();
+        return redirect()->to(rtrim(url('/'), '/').'/#contacto')->with('contact_status', 'sent');
     }
 
     /**
@@ -51,14 +52,7 @@ class ContactController extends Controller
             return;
         }
 
-        $areas = [
-            'civil' => 'Derecho Civil',
-            'laboral' => 'Derecho Laboral',
-            'empresarial' => 'Derecho Empresarial y Societario',
-            'asesoria_empresas' => 'Asesoría a Empresas',
-            'asesoria_politica' => 'Asesoría Política y Gestión Pública',
-            'otro' => 'Consulta general',
-        ];
+        $areas = array_column(config('firm.matter_types', []), 'label', 'value');
         $areaLabel = $areas[$lead->matter_type] ?? ($lead->matter_type ?: 'Consulta general');
         $message = trim('[Área: '.$areaLabel.'] '.((string) $lead->message));
 
@@ -77,7 +71,11 @@ class ContactController extends Controller
                 ])
                 ->throw();
         } catch (\Throwable $e) {
-            Log::warning('No se pudo reenviar la consulta al CRM de Ualdo: '.$e->getMessage());
+            Log::warning('No se pudo reenviar la consulta al CRM de Ualdo.', [
+                'lead_id' => $lead->id,
+                'exception' => $e::class,
+                'status' => $e instanceof RequestException ? $e->response->status() : null,
+            ]);
         }
     }
 }

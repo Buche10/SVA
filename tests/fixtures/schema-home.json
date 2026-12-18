@@ -1,0 +1,200 @@
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "LegalService",
+            "@id": "https://svaconsultores.com/#firma",
+            "name": "Santamaría Velasco & Asociados",
+            "alternateName": "Santamaría Velasco & Aso.",
+            "description": "Firma de abogados en Ambato con cobertura nacional: protección de datos (LOPDP), DPO externo, derecho digital, gobernanza de IA, empresas y cooperativas.",
+            "url": "https://svaconsultores.com/",
+            "image": "https://svaconsultores.com/branding/og-image.jpg",
+            "logo": "https://svaconsultores.com/branding/sv-logo.svg",
+            "telephone": "+593 98 466 8399",
+            "slogan": "Soluciones legales e informáticas",
+            "areaServed": {
+                "@type": "Country",
+                "name": "Ecuador"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Ambato",
+                "addressRegion": "Tungurahua",
+                "addressCountry": "EC"
+            },
+            "knowsAbout": [
+                "Protección de datos personales (LOPDP)",
+                "Delegado de Protección de Datos (DPO)",
+                "Derecho de la economía digital",
+                "Gobernanza y derecho de la inteligencia artificial",
+                "Derecho empresarial y societario",
+                "Registro de marcas y propiedad intelectual",
+                "Sector financiero popular y solidario (SEPS)",
+                "Derecho civil",
+                "Derecho laboral",
+                "Derecho constitucional",
+                "Derecho administrativo"
+            ],
+            "founder": [
+                {
+                    "@type": "Person",
+                    "name": "Ab. Juan Pablo Santamaría",
+                    "jobTitle": "Socio Fundador · Dirección General y Academia Ualdo"
+                },
+                {
+                    "@type": "Person",
+                    "name": "Ab. Alex Mauricio Parra",
+                    "jobTitle": "Socio Fundador · Arquitectura Jurídica 360"
+                },
+                {
+                    "@type": "Person",
+                    "name": "Carlos Bucheli Escobar",
+                    "jobTitle": "Socio Fundador · Ualdo (Tecnología e IA)"
+                }
+            ],
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Áreas de práctica y servicios",
+                "itemListElement": [
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Derecho Civil"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Derecho Laboral"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Derecho Empresarial y Societario"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Protección de Datos y Privacidad"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Derecho de la Economía Digital"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Gobernanza y Derecho de la IA"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Sector Financiero Popular y Solidario"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Derecho Constitucional"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Derecho Administrativo"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Desarrollo de software a medida con cumplimiento legal"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://svaconsultores.com/#website",
+            "url": "https://svaconsultores.com/",
+            "name": "Santamaría Velasco & Asociados",
+            "inLanguage": "es-EC",
+            "publisher": {
+                "@id": "https://svaconsultores.com/#firma"
+            },
+            "dateModified": "2026-12-18"
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://svaconsultores.com/#faq",
+            "url": "https://svaconsultores.com/",
+            "dateModified": "2026-12-18",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "¿Qué es la LOPDP y a quién obliga?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "La LOPDP es la Ley Orgánica de Protección de Datos Personales del Ecuador. Obliga a toda organización que trate datos personales —empresas, cooperativas, instituciones y profesionales— a proteger esa información y respetar los derechos de sus titulares, bajo riesgo de sanciones."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Qué es un Delegado de Protección de Datos (DPO) y cuándo lo necesito?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "El DPO (Delegado de Protección de Datos) es la figura responsable de velar por el cumplimiento de la protección de datos en una organización. Ofrecemos DPO externo para empresas que deben designarlo o que prefieren delegar esa función en especialistas."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Cómo ayudan a mi empresa a cumplir la LOPDP y el RGPD europeo?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Hacemos un diagnóstico de brechas, diseñamos y construimos el sistema de protección de datos (políticas, avisos de privacidad y registro de tratamientos), capacitamos a su equipo y acompañamos con un DPO externo, alineados con la LOPDP del Ecuador y el RGPD europeo (GDPR)."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Asesoran a cooperativas de ahorro y crédito (SEPS)?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sí. Asesoramos al sector financiero popular y solidario en cumplimiento ante la Superintendencia de Economía Popular y Solidaria (SEPS), gobierno cooperativo, prevención de lavado de activos (LAFT) y protección de datos del socio."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Registran marcas y protegen propiedad intelectual?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Sí. Registramos marcas y signos distintivos ante el SENADI y protegemos la propiedad intelectual (patentes, derechos de autor y secretos empresariales) como parte del área de Derecho Empresarial y Societario."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "¿Dónde están ubicados y atienden a nivel nacional?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Estamos en Ambato, Ecuador, y brindamos cobertura nacional. Puede agendar una consulta desde el formulario de contacto del sitio."
+                    }
+                }
+            ]
+        }
+    ]
+}
