@@ -249,6 +249,25 @@ return [
         [
             'name' => 'Cooperativa El Sagrario',
             'logo' => '/branding/clients/el-sagrario.png',
+            'estado' => 'publicado',
+        ],
+        // Aceptaron aparecer (confirmado el 2026-12-20). Falta su logo oficial y
+        // confirmar cómo se escribe el nombre. Mientras 'logo' sea null se muestra
+        // el nombre como texto; mientras sea 'borrador' no sale en producción.
+        [
+            'name' => 'Cooperativa SAC',
+            'logo' => null,
+            'estado' => 'borrador',
+        ],
+        [
+            'name' => 'Ferretería Chim',
+            'logo' => null,
+            'estado' => 'borrador',
+        ],
+        [
+            'name' => 'Ognifer',
+            'logo' => null,
+            'estado' => 'borrador',
         ],
     ],
 

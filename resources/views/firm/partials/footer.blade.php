@@ -1,6 +1,9 @@
 @php
     $contact = $firm['contact'];
     $footerAreas = array_filter($firm['practice_areas'], fn (array $a) => ! empty($a['url_slug']));
+    $contenidoPie = app(\App\Support\Contenido::class);
+    $hayGuiasPie = $contenidoPie->guias() !== [];
+    $hayGlosarioPie = $contenidoPie->glosario() !== [];
 @endphp
 
 <!-- Footer -->
@@ -30,6 +33,12 @@
                     <li><a href="{{ route('team.show', $member['slug']) }}" class="hover:text-white transition">{{ preg_replace('/^Ab\.\s*/', '', $member['name']) }}</a></li>
                 @endforeach
                 <li><a href="{{ route('labor-calculator') }}" class="hover:text-white transition">Calculadora laboral</a></li>
+                @if ($hayGuiasPie)
+                    <li><a href="{{ route('observatory') }}" class="hover:text-white transition">Observatorio LOPDP</a></li>
+                @endif
+                @if ($hayGlosarioPie)
+                    <li><a href="{{ route('glossary') }}" class="hover:text-white transition">Glosario jurídico</a></li>
+                @endif
             </ul>
         </nav>
 

@@ -27,6 +27,18 @@
                     </span>
                 </a>
             </div>
+
+            @php $resenas = config('contenido.resenas'); @endphp
+            @if (! empty($resenas['nota']) && ! empty($resenas['total']))
+                <a href="{{ $resenas['url'] ?: '#' }}" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 text-sm text-white/80 hover:text-white transition">
+                    <span class="flex text-sv-oro" aria-hidden="true">
+                        @for ($i = 0; $i < 5; $i++)
+                            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+                        @endfor
+                    </span>
+                    <span><strong class="text-white">{{ number_format((float) $resenas['nota'], 1, ',', '') }}</strong> en Google · {{ $resenas['total'] }} reseñas</span>
+                </a>
+            @endif
         </div>
 
         <div class="lg:col-span-5">

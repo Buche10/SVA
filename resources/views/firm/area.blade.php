@@ -31,6 +31,10 @@
 
                 <p class="mt-6 text-lg text-white/80 max-w-3xl leading-relaxed">{{ $area['intro'] }}</p>
 
+                @if ($detalle)
+                    @include('firm.partials.byline', ['autorSlug' => $detalle['autor'], 'fecha' => $detalle['fecha'], 'palabras' => $detalle['palabras'], 'dark' => true, 'class' => 'mt-8'])
+                @endif
+
                 <div class="mt-10 flex flex-wrap items-center gap-4">
                     <a href="{{ \App\Support\WhatsApp::link($area['title']) }}" target="_blank" rel="noopener"
                        class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 font-semibold text-sv-navy-900 hover:opacity-90 transition focus-visible:ring-2 ring-sv-oro ring-offset-2">
@@ -46,6 +50,20 @@
                 </div>
             </div>
         </section>
+
+        @if ($detalle)
+            <article class="bg-white py-20 md:py-24 border-b border-sv-filete">
+                <div class="mx-auto max-w-3xl px-6">
+                    @if ($detalle['borrador'])
+                        @include('firm.partials.borrador', ['class' => 'mb-10'])
+                    @endif
+                    <p class="text-sv-bronce-texto font-semibold tracking-widest uppercase text-xs">Guía completa</p>
+                    <div class="prosa mt-2">
+                        {!! $detalle['html'] !!}
+                    </div>
+                </div>
+            </article>
+        @endif
 
         <section class="bg-white py-24 border-b border-sv-filete">
             <div class="mx-auto max-w-5xl px-6">
@@ -67,7 +85,7 @@
                 <p class="text-sv-bronce-texto font-semibold tracking-widest uppercase text-xs">Dudas frecuentes</p>
                 <h2 class="display-lg text-sv-navy-800 mt-3 mb-10">Preguntas frecuentes</h2>
                 <div class="space-y-3">
-                    @foreach ($area['faqs'] as $index => $faq)
+                    @foreach ([...$area['faqs'], ...($detalle['faqs'] ?? [])] as $index => $faq)
                         <details class="group rounded-tarjeta border border-sv-filete bg-white overflow-hidden" @if ($loop->first) open @endif>
                             <summary class="min-h-[44px] list-none cursor-pointer w-full px-6 py-5 flex items-center justify-between text-left hover:bg-sv-fondo transition [&::-webkit-details-marker]:hidden">
                                 <span class="flex items-baseline gap-4 pr-4">

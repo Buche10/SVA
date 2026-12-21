@@ -47,6 +47,12 @@ final class FirmContent
             fn (array $area) => ! in_array($area['slug'], self::AREAS_EN_REVISION, true)
         ));
 
+        // Clientes en borrador (sin logo o sin nombre confirmado) solo en vista previa.
+        $firm['clients'] = array_values(array_filter(
+            $firm['clients'],
+            fn (array $client) => ($client['estado'] ?? 'publicado') === 'publicado' || config('contenido.mostrar_borradores')
+        ));
+
         return $firm;
     }
 
@@ -154,7 +160,7 @@ final class FirmContent
         ];
     }
 
-    public function areaSchema(array $area): array
+    public function areaSchema(array $area, ?array $detalle = null): array
     {
         $firm = $this->all();
         $siteUrl = rtrim((string) config('app.url'), '/').'/';
@@ -181,9 +187,48 @@ final class FirmContent
                         ['@type' => 'ListItem', 'position' => 3, 'name' => $area['title'], 'item' => $areaUrl],
                     ],
                 ],
-                $this->faqPageNode($area['faqs'], $areaUrl, $areaUrl.'#faq', $firm['updated_at']),
+                $this->faqPageNode([...$area['faqs'], ...($detalle['faqs'] ?? [])], $areaUrl, $areaUrl.'#faq', $firm['updated_at']),
+                ...($detalle ? [$this->articleNode($firm, $siteUrl, $areaUrl, $area['h1'], $area['seo_description'], $detalle['autor'], $detalle['fecha'], $detalle['palabras'], ['@id' => $areaUrl.'#service'])] : []),
             ],
         ];
+    }
+
+    /**
+     * Nodo Article con autor identificable (socio de la firma) y fechas.
+     */
+    public function articleNode(array $firm, string $siteUrl, string $url, string $headline, string $description, string $autorSlug, string $fecha, int $palabras, ?array $about = null): array
+    {
+        $autor = collect($firm['team'])->firstWhere('slug', $autorSlug);
+        if ($autor === null) {
+            throw new InvalidArgumentException("Autor desconocido: {$autorSlug}");
+        }
+
+        $node = [
+            '@type' => 'Article',
+            '@id' => $url.'#articulo',
+            'headline' => $headline,
+            'description' => $description,
+            'url' => $url,
+            'mainEntityOfPage' => $url,
+            'inLanguage' => 'es-EC',
+            'datePublished' => $fecha,
+            'dateModified' => max($fecha, $firm['updated_at']),
+            'wordCount' => $palabras,
+            'author' => [
+                '@type' => 'Person',
+                '@id' => $siteUrl.'equipo/'.$autor['slug'].'#persona',
+                'name' => $autor['name'],
+                'url' => $siteUrl.'equipo/'.$autor['slug'],
+            ],
+            'publisher' => ['@id' => $siteUrl.'#firma'],
+            'image' => $siteUrl.'branding/og-image.jpg',
+        ];
+
+        if ($about !== null) {
+            $node['about'] = $about;
+        }
+
+        return $node;
     }
 
     private function validateRequiredKeys(array $firm): void
@@ -332,7 +377,10 @@ final class FirmContent
                 throw new InvalidArgumentException("clients[{$index}] debe ser un arreglo.");
             }
             $this->requireNonEmptyString($client['name'] ?? null, "clients[{$index}].name");
-            $logo = $this->requireNonEmptyString($client['logo'] ?? null, "clients[{$index}].logo");
+            if (($client['logo'] ?? null) === null) {
+                continue;
+            }
+            $logo = $this->requireNonEmptyString($client['logo'], "clients[{$index}].logo");
 
             if (! str_starts_with($logo, '/branding/clients/') || str_contains($logo, '..')) {
                 throw new InvalidArgumentException("clients[{$index}].logo debe iniciar con /branding/clients/.");
