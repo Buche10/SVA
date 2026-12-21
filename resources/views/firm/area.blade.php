@@ -20,23 +20,29 @@
         <section class="panel-textura text-white pt-32 pb-20 md:py-32">
             <div class="mx-auto max-w-5xl px-6">
                 <nav class="text-xs font-semibold uppercase tracking-widest text-white/70 mb-6" aria-label="Ruta de navegación">
-                    <a href="{{ route('home') }}" class="inline-flex items-center min-h-[44px] hover:text-sv-bronce transition">Inicio</a>
+                    <a href="{{ route('home') }}" class="inline-flex items-center min-h-[44px] hover:text-sv-oro transition">Inicio</a>
                     <span class="mx-2 text-white/30">/</span>
-                    <a href="{{ route('home') }}#areas" class="inline-flex items-center min-h-[44px] hover:text-sv-bronce transition">Áreas</a>
+                    <a href="{{ route('home') }}#areas" class="inline-flex items-center min-h-[44px] hover:text-sv-oro transition">Áreas</a>
                     <span class="mx-2 text-white/30">/</span>
-                    <span class="text-sv-bronce">{{ $area['title'] }}</span>
+                    <span class="text-sv-oro">{{ $area['title'] }}</span>
                 </nav>
 
                 <h1 class="display-xl text-white max-w-4xl">{{ $area['h1'] }}</h1>
 
                 <p class="mt-6 text-lg text-white/80 max-w-3xl leading-relaxed">{{ $area['intro'] }}</p>
 
-                <div class="mt-10">
+                <div class="mt-10 flex flex-wrap items-center gap-4">
                     <a href="{{ \App\Support\WhatsApp::link($area['title']) }}" target="_blank" rel="noopener"
-                       class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 font-semibold text-sv-navy-900 hover:opacity-90 transition focus-visible:ring-2 ring-sv-bronce ring-offset-2">
+                       class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 font-semibold text-sv-navy-900 hover:opacity-90 transition focus-visible:ring-2 ring-sv-oro ring-offset-2">
                         @include('firm.icons.whatsapp', ['class' => 'w-5 h-5'])
                         <span>Consultar por WhatsApp</span>
                     </a>
+                    @if ($area['slug'] === 'laboral')
+                        <a href="{{ route('labor-calculator') }}"
+                           class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-4 font-semibold text-white hover:border-sv-oro hover:text-sv-oro transition">
+                            Calcular mi liquidación
+                        </a>
+                    @endif
                 </div>
             </div>
         </section>

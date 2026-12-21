@@ -24,7 +24,9 @@ class HomePageTest extends TestCase
         $this->assertSame(1, substr_count($html, '<h1'));
         $this->assertMatchesRegularExpression('/<h1[^>]*class="[^"]*display-xl[^"]*"/', $html);
         $this->assertStringContainsString('Soluciones legales y tecnológicas', $html);
-        $this->assertSame(1, substr_count($html, 'Soluciones legales y tecnológicas'));
+        preg_match('/<header.*?<\/header>/s', $html, $header);
+        $this->assertSame(1, substr_count($header[0], 'Soluciones legales y tecnológicas'));
+        $this->assertStringNotContainsString('informáticas', $html);
         $this->assertStringContainsString('Abogados en Ecuador · Sede en Ambato', $html);
         $this->assertStringContainsString('<link rel="canonical" href="https://svaconsultores.com/">', $html);
         $this->assertStringContainsString('id="contacto"', $html);
@@ -35,7 +37,11 @@ class HomePageTest extends TestCase
         $this->assertStringNotContainsString('lg:block', $html);
         $this->assertMatchesRegularExpression('/<h2[^>]*class="[^"]*display-md[^"]*"[^>]*>.*?LOPDP/s', $html);
         $this->assertMatchesRegularExpression('/<script type="module" src="[^"]*app-[^"]*\.js"/', $html);
-        $this->assertStringContainsString('Próximamente', $html);
+        $this->assertStringNotContainsString('Próximamente', $html);
+        $this->assertStringNotContainsString('consulta sobre Derecho Constitucional', rawurldecode($html));
+        $this->assertStringContainsString('href="'.route('privacy').'"', $html);
+        $this->assertStringContainsString('href="'.route('cookies').'"', $html);
+        $this->assertStringContainsString('href="'.route('labor-calculator').'"', $html);
 
         $appCss = file_get_contents(resource_path('css/app.css'));
         $this->assertStringContainsString('.reading-thread { display: none; }', $appCss);

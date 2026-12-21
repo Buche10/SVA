@@ -21,6 +21,14 @@ final class Sitemap
             }
         }
 
+        foreach ($firm['team'] as $member) {
+            $entries[] = self::urlEntry($siteUrl.'equipo/'.$member['slug'], $lastmod, 'monthly', '0.6');
+        }
+
+        $entries[] = self::urlEntry($siteUrl.'calculadora-laboral', $lastmod, 'monthly', '0.7');
+        $entries[] = self::urlEntry($siteUrl.'privacidad', $lastmod, 'yearly', '0.3');
+        $entries[] = self::urlEntry($siteUrl.'cookies', $lastmod, 'yearly', '0.3');
+
         $body = implode("\n", $entries);
 
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"

@@ -16,7 +16,7 @@ class IndexNowPingTest extends TestCase
         ]);
 
         $this->artisan('indexnow:ping')
-            ->expectsOutputToContain('IndexNow: 8 URL enviadas')
+            ->expectsOutputToContain('IndexNow: 14 URL enviadas')
             ->assertExitCode(0);
 
         Http::assertSent(function ($request) {
