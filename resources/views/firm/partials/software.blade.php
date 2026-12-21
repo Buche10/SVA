@@ -12,14 +12,14 @@
     <div class="mx-auto max-w-6xl px-6">
         <div class="panel-textura text-white rounded-tarjeta p-8 md:p-14 grid gap-12 lg:grid-cols-12 items-center" data-reveal>
             <div class="lg:col-span-7">
-                <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-sv-bronce mb-4">
+                <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-sv-oro mb-4">
                     <span class="font-serif text-base">02</span>
-                    <span class="w-10 h-px bg-sv-bronce" aria-hidden="true"></span>
+                    <span class="w-10 h-px bg-sv-oro" aria-hidden="true"></span>
                     <span>Software</span>
                 </div>
                 <h2 class="display-lg text-white">
                     @if ($pos !== false)
-                        {{ $before }}<em class="italic text-sv-bronce">{{ $highlight }}</em>{{ $after }}
+                        {{ $before }}<em class="italic text-sv-oro">{{ $highlight }}</em>{{ $after }}
                     @else
                         {{ $title }}
                     @endif
@@ -29,7 +29,7 @@
                 </p>
                 <div class="mt-8">
                     <a href="{{ \App\Support\WhatsApp::link('software a medida') }}" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 font-semibold text-sv-navy-900 hover:opacity-90 transition focus-visible:ring-2 ring-sv-bronce ring-offset-2">
+                       class="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-7 py-3.5 font-semibold text-sv-navy-900 hover:opacity-90 transition focus-visible:ring-2 ring-sv-oro ring-offset-2">
                         @include('firm.icons.whatsapp', ['class' => 'w-5 h-5'])
                         <span>Consultar por WhatsApp</span>
                     </a>
@@ -39,7 +39,7 @@
             <div class="lg:col-span-5" aria-hidden="true">
                 <div class="rounded-tarjeta bg-white/95 text-sv-navy-800 p-6 shadow-2xl border border-white/20">
                     <div class="flex items-center gap-2 pb-4 border-b border-sv-filete">
-                        <span class="w-2.5 h-2.5 rounded-full bg-sv-bronce"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-sv-oro"></span>
                         <span class="w-2.5 h-2.5 rounded-full bg-sv-filete"></span>
                         <span class="w-2.5 h-2.5 rounded-full bg-sv-filete"></span>
                     </div>

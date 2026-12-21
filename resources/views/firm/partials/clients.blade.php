@@ -5,6 +5,15 @@
             <p class="text-sv-bronce-texto font-semibold tracking-[0.2em] uppercase text-xs mb-8">CONFÍAN EN NOSOTROS</p>
             <div class="flex flex-wrap justify-center items-center gap-x-14 gap-y-8">
                 @foreach ($firm['clients'] as $client)
+                    @if (empty($client['logo']))
+                        <div class="text-center">
+                            <span class="block font-serif text-2xl md:text-3xl font-semibold text-sv-navy-800">{{ $client['name'] }}</span>
+                            @if (($client['estado'] ?? 'publicado') !== 'publicado')
+                                <span class="mt-1 inline-block rounded-full border border-dashed border-sv-oro bg-sv-oro/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sv-navy-900">Borrador · falta logo</span>
+                            @endif
+                        </div>
+                        @continue
+                    @endif
                     @php
                         $logoPath = $client['logo'];
                         $webpPath = preg_replace('/\.png$/i', '.webp', $logoPath);
@@ -22,7 +31,7 @@
                                  width="{{ $width }}"
                                  height="{{ $height }}"
                                  loading="lazy"
-                                 class="h-10 md:h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 group-focus-within:grayscale-0 group-focus-within:opacity-100 transition" />
+                                 class="h-12 md:h-16 w-auto object-contain transition hover:scale-105" />
                         </picture>
                     </div>
                 @endforeach

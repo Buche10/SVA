@@ -9,7 +9,7 @@ return [
     | sitemap.xml (lastmod) y llms.txt. Actualizar únicamente cuando la firma
     | confirme cambios de contenido.
     */
-    'updated_at' => '2026-12-18',
+    'updated_at' => '2026-12-21',
 
     'hero' => [
         'photo' => null,
@@ -249,6 +249,25 @@ return [
         [
             'name' => 'Cooperativa El Sagrario',
             'logo' => '/branding/clients/el-sagrario.png',
+            'estado' => 'publicado',
+        ],
+        // Aceptaron aparecer (confirmado el 2026-12-20). Falta su logo oficial y
+        // confirmar cómo se escribe el nombre. Mientras 'logo' sea null se muestra
+        // el nombre como texto; mientras sea 'borrador' no sale en producción.
+        [
+            'name' => 'Cooperativa SAC',
+            'logo' => null,
+            'estado' => 'borrador',
+        ],
+        [
+            'name' => 'Ferretería Chim',
+            'logo' => null,
+            'estado' => 'borrador',
+        ],
+        [
+            'name' => 'Ognifer',
+            'logo' => null,
+            'estado' => 'borrador',
         ],
     ],
 
@@ -278,6 +297,7 @@ return [
 
     'team' => [
         [
+            'slug' => 'jp-santamaria',
             'name' => 'Ab. Juan Pablo Santamaría',
             'role' => 'Socio Fundador · Dirección General y Academia Ualdo',
             'creds' => [
@@ -288,8 +308,11 @@ return [
             'focus' => ['Dirección General', 'Academia Ualdo', 'Estrategia'],
             'photo' => '/branding/team/jp-santamaria.jpg',
             'initials' => 'JP',
+            // Enlace público de LinkedIn (https://www.linkedin.com/in/...). Vacío hasta que el socio lo confirme.
+            'linkedin' => '',
         ],
         [
+            'slug' => 'alex-parra',
             'name' => 'Ab. Alex Mauricio Parra',
             'role' => 'Socio Fundador · Arquitectura Jurídica 360',
             'creds' => ['Magíster en Derecho Procesal'],
@@ -297,8 +320,11 @@ return [
             'focus' => ['Arquitectura Jurídica 360', 'Litigio', 'Derecho procesal'],
             'photo' => '/branding/team/a-parra.jpg',
             'initials' => 'AP',
+            // Enlace público de LinkedIn (https://www.linkedin.com/in/...). Vacío hasta que el socio lo confirme.
+            'linkedin' => '',
         ],
         [
+            'slug' => 'carlos-bucheli',
             'name' => 'Carlos Bucheli Escobar',
             'role' => 'Socio Fundador · Ualdo (Tecnología e IA)',
             'creds' => [
@@ -310,6 +336,8 @@ return [
             'focus' => ['Ualdo · IA soberana', 'Innovación', 'Derecho laboral'],
             'photo' => '/branding/team/c-bucheli.webp',
             'initials' => 'CB',
+            // Enlace público de LinkedIn (https://www.linkedin.com/in/...). Vacío hasta que el socio lo confirme.
+            'linkedin' => '',
         ],
     ],
 
@@ -318,7 +346,15 @@ return [
         'coverage' => 'Cobertura nacional',
         'whatsapp' => '+593 98 466 8399',
         'whatsapp_url' => 'https://wa.me/593984668399',
+        // Datos que la firma debe confirmar. Mientras estén vacíos no se muestran
+        // en la página ni en el JSON-LD.
         'email' => '',
+        'street_address' => '',
+        'postal_code' => '',
+        'opening_hours' => [], // Formato schema.org, p. ej. ['Mo-Fr 08:30-17:30']
+        'opening_hours_text' => '', // Texto visible, p. ej. 'Lunes a viernes, 08:30 a 17:30'
+        'map_url' => '', // Enlace al perfil de Google Maps (https://maps.app.goo.gl/...)
+        'geo' => ['latitude' => null, 'longitude' => null],
     ],
 
     'faqs' => [

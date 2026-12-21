@@ -1,3 +1,4 @@
+import { initCounters } from './counters';
 import { initHeader } from './header';
 import { initManifesto } from './manifesto';
 import { initReadingThread } from './reading-thread';
@@ -9,3 +10,4 @@ initHeader();
 initReadingThread();
 initReveal();
 initManifesto();
+initCounters();

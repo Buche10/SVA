@@ -23,9 +23,10 @@ final class FirmContent
         'Sector financiero popular y solidario (SEPS)',
         'Derecho civil',
         'Derecho laboral',
-        'Derecho constitucional',
-        'Derecho administrativo',
     ];
+
+    /** Lema único de la firma: el mismo en encabezado, JSON-LD y llms.txt. */
+    public const SLOGAN = 'Soluciones legales y tecnológicas';
 
     public function all(): array
     {
@@ -39,7 +40,96 @@ final class FirmContent
         $this->validateUpdatedAt($firm['updated_at']);
         $this->validateSections($firm);
 
+        // Las áreas en revisión quedan en la configuración, pero no se publican
+        // (ni en la portada ni en el catálogo) hasta que tengan página propia.
+        $firm['practice_areas'] = array_values(array_filter(
+            $firm['practice_areas'],
+            fn (array $area) => ! in_array($area['slug'], self::AREAS_EN_REVISION, true)
+        ));
+
+        // Clientes en borrador (sin logo o sin nombre confirmado) solo en vista previa.
+        $firm['clients'] = array_values(array_filter(
+            $firm['clients'],
+            fn (array $client) => ($client['estado'] ?? 'publicado') === 'publicado' || config('contenido.mostrar_borradores')
+        ));
+
         return $firm;
+    }
+
+    public function member(string $slug): ?array
+    {
+        foreach ($this->all()['team'] as $member) {
+            if ($member['slug'] === $slug) {
+                return $member;
+            }
+        }
+
+        return null;
+    }
+
+    public function memberSchema(array $member): array
+    {
+        $firm = $this->all();
+        $siteUrl = rtrim((string) config('app.url'), '/').'/';
+        $memberUrl = $siteUrl.'equipo/'.$member['slug'];
+
+        return [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'ProfilePage',
+                    '@id' => $memberUrl.'#pagina',
+                    'url' => $memberUrl,
+                    'name' => $member['name'].' | '.$firm['seo']['site_name'],
+                    'inLanguage' => 'es-EC',
+                    'dateModified' => $firm['updated_at'],
+                    'isPartOf' => ['@id' => $siteUrl.'#website'],
+                    'mainEntity' => ['@id' => $memberUrl.'#persona'],
+                ],
+                $this->personNode($member, $siteUrl),
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => $siteUrl],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Equipo', 'item' => $siteUrl.'#equipo'],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $member['name'], 'item' => $memberUrl],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Esquema mínimo de una página sencilla del sitio (políticas, herramientas).
+     */
+    public function pageSchema(string $path, string $name, string $type = 'WebPage'): array
+    {
+        $firm = $this->all();
+        $siteUrl = rtrim((string) config('app.url'), '/').'/';
+        $url = $siteUrl.ltrim($path, '/');
+
+        return [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => $type,
+                    '@id' => $url.'#pagina',
+                    'url' => $url,
+                    'name' => $name,
+                    'inLanguage' => 'es-EC',
+                    'dateModified' => $firm['updated_at'],
+                    'isPartOf' => ['@id' => $siteUrl.'#website'],
+                    'publisher' => ['@id' => $siteUrl.'#firma'],
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => $siteUrl],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => $name, 'item' => $url],
+                    ],
+                ],
+            ],
+        ];
     }
 
     public function area(string $urlSlug): ?array
@@ -70,7 +160,7 @@ final class FirmContent
         ];
     }
 
-    public function areaSchema(array $area): array
+    public function areaSchema(array $area, ?array $detalle = null): array
     {
         $firm = $this->all();
         $siteUrl = rtrim((string) config('app.url'), '/').'/';
@@ -97,9 +187,48 @@ final class FirmContent
                         ['@type' => 'ListItem', 'position' => 3, 'name' => $area['title'], 'item' => $areaUrl],
                     ],
                 ],
-                $this->faqPageNode($area['faqs'], $areaUrl, $areaUrl.'#faq', $firm['updated_at']),
+                $this->faqPageNode([...$area['faqs'], ...($detalle['faqs'] ?? [])], $areaUrl, $areaUrl.'#faq', $firm['updated_at']),
+                ...($detalle ? [$this->articleNode($firm, $siteUrl, $areaUrl, $area['h1'], $area['seo_description'], $detalle['autor'], $detalle['fecha'], $detalle['palabras'], ['@id' => $areaUrl.'#service'])] : []),
             ],
         ];
+    }
+
+    /**
+     * Nodo Article con autor identificable (socio de la firma) y fechas.
+     */
+    public function articleNode(array $firm, string $siteUrl, string $url, string $headline, string $description, string $autorSlug, string $fecha, int $palabras, ?array $about = null): array
+    {
+        $autor = collect($firm['team'])->firstWhere('slug', $autorSlug);
+        if ($autor === null) {
+            throw new InvalidArgumentException("Autor desconocido: {$autorSlug}");
+        }
+
+        $node = [
+            '@type' => 'Article',
+            '@id' => $url.'#articulo',
+            'headline' => $headline,
+            'description' => $description,
+            'url' => $url,
+            'mainEntityOfPage' => $url,
+            'inLanguage' => 'es-EC',
+            'datePublished' => $fecha,
+            'dateModified' => max($fecha, $firm['updated_at']),
+            'wordCount' => $palabras,
+            'author' => [
+                '@type' => 'Person',
+                '@id' => $siteUrl.'equipo/'.$autor['slug'].'#persona',
+                'name' => $autor['name'],
+                'url' => $siteUrl.'equipo/'.$autor['slug'],
+            ],
+            'publisher' => ['@id' => $siteUrl.'#firma'],
+            'image' => $siteUrl.'branding/og-image.jpg',
+        ];
+
+        if ($about !== null) {
+            $node['about'] = $about;
+        }
+
+        return $node;
     }
 
     private function validateRequiredKeys(array $firm): void
@@ -162,7 +291,8 @@ final class FirmContent
         $this->validateSoftware($firm['software']);
         $this->validateClients($firm['clients']);
         $this->validateItemGroup($firm['advisory'], ['slug', 'eyebrow', 'title'], 'items', 'advisory');
-        $this->validateItemGroup($firm['team'], ['name', 'role', 'bio', 'photo', 'initials'], 'creds', 'team');
+        $this->validateItemGroup($firm['team'], ['slug', 'name', 'role', 'bio', 'photo', 'initials'], 'creds', 'team');
+        $this->validateTeamLinks($firm['team']);
         $this->validateSimpleList($firm['faqs'], ['q', 'a'], 'faqs');
         $this->validateContact($firm['contact']);
     }
@@ -247,7 +377,10 @@ final class FirmContent
                 throw new InvalidArgumentException("clients[{$index}] debe ser un arreglo.");
             }
             $this->requireNonEmptyString($client['name'] ?? null, "clients[{$index}].name");
-            $logo = $this->requireNonEmptyString($client['logo'] ?? null, "clients[{$index}].logo");
+            if (($client['logo'] ?? null) === null) {
+                continue;
+            }
+            $logo = $this->requireNonEmptyString($client['logo'], "clients[{$index}].logo");
 
             if (! str_starts_with($logo, '/branding/clients/') || str_contains($logo, '..')) {
                 throw new InvalidArgumentException("clients[{$index}].logo debe iniciar con /branding/clients/.");
@@ -255,6 +388,19 @@ final class FirmContent
 
             if (! is_file(public_path(ltrim($logo, '/')))) {
                 throw new InvalidArgumentException("El logo del cliente no existe en public/: {$logo}");
+            }
+        }
+    }
+
+    private function validateTeamLinks(array $team): void
+    {
+        foreach ($team as $index => $member) {
+            if (! preg_match('/^[a-z0-9-]+$/', $member['slug'])) {
+                throw new InvalidArgumentException("team[{$index}].slug inválido: {$member['slug']}");
+            }
+            $linkedin = $member['linkedin'] ?? null;
+            if ($linkedin !== null && $linkedin !== '' && ! str_starts_with($linkedin, 'https://www.linkedin.com/')) {
+                throw new InvalidArgumentException("team[{$index}].linkedin debe ser un enlace https://www.linkedin.com/...");
             }
         }
     }
@@ -267,6 +413,16 @@ final class FirmContent
 
         foreach (['city', 'coverage', 'whatsapp', 'whatsapp_url'] as $field) {
             $this->requireNonEmptyString($contact[$field] ?? null, "contact.{$field}");
+        }
+
+        $email = $contact['email'] ?? '';
+        if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            throw new InvalidArgumentException('contact.email no es un correo válido.');
+        }
+
+        $mapUrl = $contact['map_url'] ?? '';
+        if ($mapUrl !== '' && ! str_starts_with($mapUrl, 'https://')) {
+            throw new InvalidArgumentException('contact.map_url debe empezar por https://.');
         }
     }
 
@@ -335,38 +491,83 @@ final class FirmContent
             'image' => $siteUrl.'branding/og-image.jpg',
             'logo' => $siteUrl.'branding/sv-logo-oficial.png',
             'telephone' => $firm['contact']['whatsapp'],
-            'slogan' => 'Soluciones legales e informáticas',
+            'slogan' => self::SLOGAN,
             'areaServed' => ['@type' => 'Country', 'name' => 'Ecuador'],
-            'address' => $this->postalAddress(),
+            'address' => $this->postalAddress($firm['contact']),
             'knowsAbout' => self::KNOWS_ABOUT,
-            'founder' => $this->founders($firm['team']),
+            'founder' => array_map(fn (array $member) => $this->personNode($member, $siteUrl), $firm['team']),
             'hasOfferCatalog' => $this->offerCatalog($firm),
         ];
 
-        if (! empty($firm['seo']['same_as'])) {
-            $node['sameAs'] = array_values($firm['seo']['same_as']);
+        // Datos de contacto opcionales: solo se publican cuando la firma los confirma en config/firm.php.
+        $contact = $firm['contact'];
+        if (! empty($contact['email'])) {
+            $node['email'] = $contact['email'];
+        }
+        if (! empty($contact['map_url'])) {
+            $node['hasMap'] = $contact['map_url'];
+        }
+        if (! empty($contact['opening_hours'])) {
+            $node['openingHours'] = array_values($contact['opening_hours']);
+        }
+        if (! empty($contact['geo']['latitude']) && ! empty($contact['geo']['longitude'])) {
+            $node['geo'] = [
+                '@type' => 'GeoCoordinates',
+                'latitude' => $contact['geo']['latitude'],
+                'longitude' => $contact['geo']['longitude'],
+            ];
+        }
+
+        $sameAs = array_values(array_filter([
+            ...($firm['seo']['same_as'] ?? []),
+            $contact['map_url'] ?? '',
+        ]));
+        if ($sameAs !== []) {
+            $node['sameAs'] = array_values(array_unique($sameAs));
         }
 
         return $node;
     }
 
-    private function postalAddress(): array
+    private function postalAddress(array $contact): array
     {
-        return [
+        $address = [
             '@type' => 'PostalAddress',
             'addressLocality' => 'Ambato',
             'addressRegion' => 'Tungurahua',
             'addressCountry' => 'EC',
         ];
+
+        if (! empty($contact['street_address'])) {
+            $address = ['@type' => 'PostalAddress', 'streetAddress' => $contact['street_address']] + $address;
+        }
+        if (! empty($contact['postal_code'])) {
+            $address['postalCode'] = $contact['postal_code'];
+        }
+
+        return $address;
     }
 
-    private function founders(array $team): array
+    private function personNode(array $member, string $siteUrl): array
     {
-        return array_map(fn (array $member) => [
+        $memberUrl = $siteUrl.'equipo/'.$member['slug'];
+        $node = [
             '@type' => 'Person',
+            '@id' => $memberUrl.'#persona',
             'name' => $member['name'],
             'jobTitle' => $member['role'],
-        ], $team);
+            'url' => $memberUrl,
+            'image' => $siteUrl.ltrim($member['photo'], '/'),
+            'description' => $member['bio'],
+            'knowsAbout' => array_values($member['focus'] ?? []),
+            'worksFor' => ['@id' => $siteUrl.'#firma'],
+        ];
+
+        if (! empty($member['linkedin'])) {
+            $node['sameAs'] = [$member['linkedin']];
+        }
+
+        return $node;
     }
 
     private function offerCatalog(array $firm): array

@@ -12,8 +12,11 @@ class LlmsTxtTest extends TestCase
         $updatedAt = app(FirmContent::class)->all()['updated_at'];
         $llms = file_get_contents(public_path('llms.txt'));
 
-        $this->assertStringContainsString('Derecho Constitucional', $llms);
-        $this->assertStringContainsString('Derecho Administrativo', $llms);
+        $this->assertStringNotContainsString('- Derecho Constitucional:', $llms);
+        $this->assertStringNotContainsString('- Derecho Administrativo:', $llms);
+        $this->assertStringContainsString('Soluciones legales y tecnológicas', $llms);
+        $this->assertStringContainsString('https://svaconsultores.com/privacidad', $llms);
+        $this->assertStringContainsString('https://svaconsultores.com/calculadora-laboral', $llms);
         $this->assertStringContainsString('Desarrollo de software a medida con cumplimiento legal', $llms);
         $this->assertStringContainsString("Última actualización: {$updatedAt}", $llms);
         $this->assertStringContainsString('Sitio: https://svaconsultores.com/', $llms);

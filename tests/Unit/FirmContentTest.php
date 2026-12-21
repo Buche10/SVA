@@ -14,7 +14,7 @@ class FirmContentTest extends TestCase
 
         $this->assertArrayHasKey('seo', $firm);
         $this->assertArrayHasKey('updated_at', $firm);
-        $this->assertCount(9, $firm['practice_areas']);
+        $this->assertCount(7, $firm['practice_areas']);
         $this->assertCount(3, $firm['team']);
         $this->assertCount(6, $firm['faqs']);
     }

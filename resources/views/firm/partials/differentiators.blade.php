@@ -6,14 +6,15 @@
     ];
 @endphp
 
-<!-- Diferenciadores -->
-<section class="bg-sv-fondo py-24 md:py-32">
-    <div class="mx-auto max-w-6xl px-6 grid gap-12 md:grid-cols-3">
+<!-- Diferenciadores (fondo oscuro para alternar con las secciones claras) -->
+<section class="panel-textura text-white py-24 md:py-28">
+    <div class="mx-auto max-w-6xl px-6 grid gap-6 md:grid-cols-3">
         @foreach ($differentiators as $d)
-            <div data-reveal class="border-t border-sv-filete pt-6">
-                <p class="font-serif text-4xl text-sv-bronce-texto mb-4">{{ $d['n'] }}</p>
-                <h3 class="font-sans font-bold text-xl text-sv-navy-800 mb-2">{{ $d['t'] }}</h3>
-                <p class="text-sv-tinta-suave leading-relaxed">{{ $d['d'] }}</p>
+            <div data-reveal class="group rounded-tarjeta border border-white/10 bg-white/[0.03] p-8 hover:border-sv-oro/60 hover:bg-white/[0.06] transition">
+                <p class="font-serif text-6xl md:text-7xl font-semibold text-sv-oro leading-none">{{ $d['n'] }}</p>
+                <span class="block w-10 h-0.5 bg-sv-oro mt-6 mb-5 transition-all group-hover:w-20" aria-hidden="true"></span>
+                <h3 class="font-sans font-bold text-xl text-white mb-2">{{ $d['t'] }}</h3>
+                <p class="text-white/75 leading-relaxed">{{ $d['d'] }}</p>
             </div>
         @endforeach
     </div>

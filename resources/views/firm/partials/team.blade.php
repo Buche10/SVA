@@ -24,13 +24,19 @@
                     </div>
                     <div class="p-6">
                         <p class="text-sv-bronce-texto text-xs font-semibold uppercase tracking-[0.15em]">{{ $p['role'] }}</p>
-                        <h3 class="font-serif text-2xl font-semibold text-sv-navy-800 mt-1.5">{{ $p['name'] }}</h3>
+                        <h3 class="font-serif text-2xl font-semibold text-sv-navy-800 mt-1.5">
+                            <a href="{{ route('team.show', $p['slug']) }}" class="hover:text-sv-bronce-texto transition">{{ $p['name'] }}</a>
+                        </h3>
                         <ul class="mt-3 space-y-1">
                             @foreach ($p['creds'] as $c)
                                 <li class="text-xs text-sv-tinta-suave">{{ $c }}</li>
                             @endforeach
                         </ul>
                         <p class="mt-4 text-sm text-sv-tinta-suave leading-relaxed">{{ $p['bio'] }}</p>
+                        <a href="{{ route('team.show', $p['slug']) }}" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sv-navy-800 hover:text-sv-bronce-texto transition">
+                            Ver perfil completo
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" /></svg>
+                        </a>
                     </div>
                 </article>
             @endforeach

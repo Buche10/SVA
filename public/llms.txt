@@ -2,7 +2,7 @@ Sitio: https://svaconsultores.com/
 
 # Santamaría Velasco & Asociados
 
-> Firma legal en Ambato, Ecuador, con cobertura nacional. "Soluciones legales e informáticas": integra derecho, educación y tecnología con inteligencia artificial soberana y respaldo legal.
+> Firma de abogados en Ecuador, con sede en Ambato y cobertura nacional. "Soluciones legales y tecnológicas": integra derecho, educación y tecnología con inteligencia artificial soberana y respaldo legal.
 
 ## Áreas de práctica y servicios
 - Protección de datos personales: cumplimiento de la LOPDP (ley de datos del Ecuador) y del RGPD europeo (GDPR). https://svaconsultores.com/areas/proteccion-de-datos-lopdp
@@ -13,20 +13,25 @@ Sitio: https://svaconsultores.com/
 - Sector Financiero Popular y Solidario (SEPS): cooperativas de ahorro y crédito, gobierno cooperativo y LAFT. https://svaconsultores.com/areas/cooperativas-seps
 - Derecho Civil: contratos, bienes, sucesiones y litigio civil. https://svaconsultores.com/areas/derecho-civil
 - Derecho Laboral: estrategia patronal preventiva, auditorías y defensa laboral. https://svaconsultores.com/areas/derecho-laboral
-- Derecho Constitucional: acciones de protección, garantías jurisdiccionales y defensa de derechos.
-- Derecho Administrativo: contratación pública, procedimientos y recursos ante la administración.
 - Desarrollo de software a medida con cumplimiento legal (LOPDP, firma electrónica).
 
+## Herramientas
+- Calculadora de liquidación laboral en Ecuador (décimos, vacaciones, desahucio e indemnización por despido intempestivo), cálculo orientativo: https://svaconsultores.com/calculadora-laboral
+
 ## Socios fundadores
-- Juan Pablo Santamaría — Dirección General (Mg. Derecho Constitucional y Economía Digital).
-- Alex Mauricio Parra — Dirección Jurídica (Mg. Derecho Procesal).
-- Carlos Bucheli Escobar — Tecnología e IA.
+- Juan Pablo Santamaría — Dirección General y Academia Ualdo (Mg. Derecho Constitucional y Mg. Derecho de la Economía Digital). https://svaconsultores.com/equipo/jp-santamaria
+- Alex Mauricio Parra — Arquitectura Jurídica 360: estrategia procesal y litigio (Mg. Derecho Procesal). https://svaconsultores.com/equipo/alex-parra
+- Carlos Bucheli Escobar — Tecnología e IA (Ualdo); apoya el área de derecho laboral. https://svaconsultores.com/equipo/carlos-bucheli
 
 ## Contacto
 Ambato, Ecuador · cobertura nacional. Escríbanos por WhatsApp: +593 98 466 8399.
+
+## Información legal
+- Política de privacidad: https://svaconsultores.com/privacidad
+- Política de cookies (el sitio no usa cookies propias): https://svaconsultores.com/cookies
 
 ## Nota
 Ualdo Corp es la marca de innovación y desarrollo tecnológico de la firma.
 
 ## Datos
-- Última actualización: 2026-12-18
+- Última actualización: 2026-12-21

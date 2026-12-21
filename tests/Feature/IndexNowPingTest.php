@@ -10,13 +10,13 @@ class IndexNowPingTest extends TestCase
 {
     public function test_sends_home_url_when_app_url_is_public(): void
     {
-        config(['app.url' => 'https://svaconsultores.com']);
+        config(['app.url' => 'https://svaconsultores.com', 'contenido.mostrar_borradores' => false]);
         Http::fake([
             'https://api.indexnow.org/indexnow' => Http::response('', 202),
         ]);
 
         $this->artisan('indexnow:ping')
-            ->expectsOutputToContain('IndexNow: 8 URL enviadas')
+            ->expectsOutputToContain('IndexNow: 14 URL enviadas')
             ->assertExitCode(0);
 
         Http::assertSent(function ($request) {

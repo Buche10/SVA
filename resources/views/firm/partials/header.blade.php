@@ -1,3 +1,4 @@
+@php $hayGuias = app(\App\Support\Contenido::class)->guias() !== []; @endphp
 <!-- Header flotante -->
 <header class="fixed top-4 inset-x-4 z-50 pointer-events-none">
     <div id="site-header" class="pointer-events-auto mx-auto max-w-6xl rounded-full bg-white/85 backdrop-blur border border-sv-filete px-5 sm:px-6 py-3 flex items-center justify-between shadow-sm transition-all">
@@ -16,6 +17,9 @@
                 <a href="{{ route('home') }}#clientes" class="hover:text-sv-bronce-texto transition focus-visible:ring-2 ring-sv-bronce ring-offset-2 rounded-boton">Clientes</a>
             @endif
             <a href="{{ route('home') }}#equipo" class="hover:text-sv-bronce-texto transition focus-visible:ring-2 ring-sv-bronce ring-offset-2 rounded-boton">Equipo</a>
+            @if ($hayGuias)
+                <a href="{{ route('observatory') }}" class="hover:text-sv-bronce-texto transition focus-visible:ring-2 ring-sv-bronce ring-offset-2 rounded-boton">Observatorio</a>
+            @endif
             <a href="{{ route('home') }}#faq" class="hover:text-sv-bronce-texto transition focus-visible:ring-2 ring-sv-bronce ring-offset-2 rounded-boton">Preguntas</a>
             <a href="{{ \App\Support\WhatsApp::link() }}" target="_blank" rel="noopener"
                class="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 font-semibold text-sv-navy-900 hover:opacity-90 transition focus-visible:ring-2 ring-sv-bronce ring-offset-2">
@@ -37,6 +41,10 @@
                     <a href="{{ route('home') }}#clientes" class="min-h-[44px] flex items-center px-3 py-2 rounded-boton hover:bg-sv-fondo">Clientes</a>
                 @endif
                 <a href="{{ route('home') }}#equipo" class="min-h-[44px] flex items-center px-3 py-2 rounded-boton hover:bg-sv-fondo">Equipo</a>
+                @if ($hayGuias)
+                    <a href="{{ route('observatory') }}" class="min-h-[44px] flex items-center px-3 py-2 rounded-boton hover:bg-sv-fondo">Observatorio LOPDP</a>
+                @endif
+                <a href="{{ route('labor-calculator') }}" class="min-h-[44px] flex items-center px-3 py-2 rounded-boton hover:bg-sv-fondo">Calculadora laboral</a>
                 <a href="{{ route('home') }}#faq" class="min-h-[44px] flex items-center px-3 py-2 rounded-boton hover:bg-sv-fondo">Preguntas</a>
                 <a href="{{ \App\Support\WhatsApp::link() }}" target="_blank" rel="noopener"
                    class="mt-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-sv-navy-900 font-semibold text-center">

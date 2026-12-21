@@ -12,13 +12,13 @@
             <div class="flex-1">
                 <h3 class="font-sans font-bold text-xl text-sv-navy-800">Calculadora laboral</h3>
                 <p class="mt-1 text-sm text-sv-tinta-suave leading-relaxed">
-                    Calcula rubros de derecho laboral del Ecuador de forma rápida, confiable y ajustada a la normativa vigente.
+                    Calcule en un minuto cuánto le corresponde al terminar una relación laboral en Ecuador: décimos, vacaciones, desahucio e indemnización por despido.
                 </p>
             </div>
-            <a href="{{ \App\Support\WhatsApp::link('derecho laboral') }}" target="_blank" rel="noopener"
-               class="shrink-0 inline-flex items-center justify-center gap-2 rounded-boton bg-[#25D366] px-6 py-3 text-sm font-semibold text-sv-navy-900 hover:opacity-90 transition">
-                @include('firm.icons.whatsapp', ['class' => 'w-4 h-4'])
-                <span>Consultar por WhatsApp</span>
+            <a href="{{ route('labor-calculator') }}"
+               class="shrink-0 inline-flex items-center justify-center gap-2 rounded-boton bg-sv-navy-800 px-6 py-3 text-sm font-semibold text-white hover:bg-sv-navy-900 transition focus-visible:ring-2 ring-sv-bronce ring-offset-2">
+                <span>Calcular mi liquidación</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" /></svg>
             </a>
         </div>
     </div>

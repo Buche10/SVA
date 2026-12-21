@@ -21,6 +21,31 @@ final class Sitemap
             }
         }
 
+        foreach ($firm['team'] as $member) {
+            $entries[] = self::urlEntry($siteUrl.'equipo/'.$member['slug'], $lastmod, 'monthly', '0.6');
+        }
+
+        $entries[] = self::urlEntry($siteUrl.'calculadora-laboral', $lastmod, 'monthly', '0.7');
+        $entries[] = self::urlEntry($siteUrl.'privacidad', $lastmod, 'yearly', '0.3');
+        $entries[] = self::urlEntry($siteUrl.'cookies', $lastmod, 'yearly', '0.3');
+
+        $contenido = app(Contenido::class);
+        $guias = $contenido->guias();
+        if ($guias !== []) {
+            $entries[] = self::urlEntry($siteUrl.'observatorio', $lastmod, 'weekly', '0.7');
+            foreach ($guias as $guia) {
+                $entries[] = self::urlEntry($siteUrl.'observatorio/'.$guia['slug'], htmlspecialchars(max($guia['fecha'], $firm['updated_at']), ENT_XML1), 'monthly', '0.7');
+            }
+        }
+
+        $terminos = $contenido->glosario();
+        if ($terminos !== []) {
+            $entries[] = self::urlEntry($siteUrl.'glosario', $lastmod, 'monthly', '0.5');
+            foreach ($terminos as $termino) {
+                $entries[] = self::urlEntry($siteUrl.'glosario/'.$termino['slug'], $lastmod, 'yearly', '0.4');
+            }
+        }
+
         $body = implode("\n", $entries);
 
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"

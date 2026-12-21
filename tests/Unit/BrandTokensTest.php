@@ -32,7 +32,7 @@ class BrandTokensTest extends TestCase
 
     public function test_light_background_partials_do_not_use_text_sv_bronce_without_texto_suffix(): void
     {
-        $lightPartials = ['header', 'clients', 'differentiators', 'areas', 'team', 'cta', 'tools', 'ualdo', 'faq'];
+        $lightPartials = ['header', 'clients', 'areas', 'team', 'cta', 'tools', 'ualdo', 'faq'];
 
         foreach ($lightPartials as $name) {
             $path = resource_path("views/firm/partials/{$name}.blade.php");

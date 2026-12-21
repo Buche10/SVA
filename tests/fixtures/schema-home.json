@@ -11,7 +11,7 @@
             "image": "https://svaconsultores.com/branding/og-image.jpg",
             "logo": "https://svaconsultores.com/branding/sv-logo-oficial.png",
             "telephone": "+593 98 466 8399",
-            "slogan": "Soluciones legales e informáticas",
+            "slogan": "Soluciones legales y tecnológicas",
             "areaServed": {
                 "@type": "Country",
                 "name": "Ecuador"
@@ -31,25 +31,59 @@
                 "Registro de marcas y propiedad intelectual",
                 "Sector financiero popular y solidario (SEPS)",
                 "Derecho civil",
-                "Derecho laboral",
-                "Derecho constitucional",
-                "Derecho administrativo"
+                "Derecho laboral"
             ],
             "founder": [
                 {
                     "@type": "Person",
+                    "@id": "https://svaconsultores.com/equipo/jp-santamaria#persona",
                     "name": "Ab. Juan Pablo Santamaría",
-                    "jobTitle": "Socio Fundador · Dirección General y Academia Ualdo"
+                    "jobTitle": "Socio Fundador · Dirección General y Academia Ualdo",
+                    "url": "https://svaconsultores.com/equipo/jp-santamaria",
+                    "image": "https://svaconsultores.com/branding/team/jp-santamaria.jpg",
+                    "description": "Dirige el ecosistema de la firma y la Academia Ualdo. Abogado con más de 15 años de experiencia, docente y académico.",
+                    "knowsAbout": [
+                        "Dirección General",
+                        "Academia Ualdo",
+                        "Estrategia"
+                    ],
+                    "worksFor": {
+                        "@id": "https://svaconsultores.com/#firma"
+                    }
                 },
                 {
                     "@type": "Person",
+                    "@id": "https://svaconsultores.com/equipo/alex-parra#persona",
                     "name": "Ab. Alex Mauricio Parra",
-                    "jobTitle": "Socio Fundador · Arquitectura Jurídica 360"
+                    "jobTitle": "Socio Fundador · Arquitectura Jurídica 360",
+                    "url": "https://svaconsultores.com/equipo/alex-parra",
+                    "image": "https://svaconsultores.com/branding/team/a-parra.jpg",
+                    "description": "Dirige Arquitectura Jurídica 360: estrategia procesal, litigio y producción jurídica de la firma. Abogado en libre ejercicio con experiencia en docencia.",
+                    "knowsAbout": [
+                        "Arquitectura Jurídica 360",
+                        "Litigio",
+                        "Derecho procesal"
+                    ],
+                    "worksFor": {
+                        "@id": "https://svaconsultores.com/#firma"
+                    }
                 },
                 {
                     "@type": "Person",
+                    "@id": "https://svaconsultores.com/equipo/carlos-bucheli#persona",
                     "name": "Carlos Bucheli Escobar",
-                    "jobTitle": "Socio Fundador · Ualdo (Tecnología e IA)"
+                    "jobTitle": "Socio Fundador · Ualdo (Tecnología e IA)",
+                    "url": "https://svaconsultores.com/equipo/carlos-bucheli",
+                    "image": "https://svaconsultores.com/branding/team/c-bucheli.webp",
+                    "description": "Dirige Ualdo, la unidad de IA soberana de la firma: arquitectura, desarrollo y evolución del producto. Apoya el área de derecho laboral.",
+                    "knowsAbout": [
+                        "Ualdo · IA soberana",
+                        "Innovación",
+                        "Derecho laboral"
+                    ],
+                    "worksFor": {
+                        "@id": "https://svaconsultores.com/#firma"
+                    }
                 }
             ],
             "hasOfferCatalog": {
@@ -109,20 +143,6 @@
                         "@type": "Offer",
                         "itemOffered": {
                             "@type": "Service",
-                            "name": "Derecho Constitucional"
-                        }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Derecho Administrativo"
-                        }
-                    },
-                    {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
                             "name": "Desarrollo de software a medida con cumplimiento legal"
                         }
                     }
@@ -138,13 +158,13 @@
             "publisher": {
                 "@id": "https://svaconsultores.com/#firma"
             },
-            "dateModified": "2026-12-18"
+            "dateModified": "2026-12-21"
         },
         {
             "@type": "FAQPage",
             "@id": "https://svaconsultores.com/#faq",
             "url": "https://svaconsultores.com/",
-            "dateModified": "2026-12-18",
+            "dateModified": "2026-12-21",
             "mainEntity": [
                 {
                     "@type": "Question",

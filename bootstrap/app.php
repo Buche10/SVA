@@ -25,6 +25,17 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->append(UseCloudflareClientIp::class);
+
+        // El sitio es solo de lectura: no tiene formularios con sesión ni inicio de sesión.
+        // Sin estos middleware no se envía ninguna cookie (ni de sesión ni XSRF-TOKEN),
+        // que es lo que declara la política de cookies (/cookies).
+        $middleware->web(remove: [
+            \Illuminate\Cookie\Middleware\EncryptCookies::class,
+            \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+            \Illuminate\Session\Middleware\StartSession::class,
+            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+            \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
