@@ -14,7 +14,6 @@
 
 @section('content')
     <div class="min-h-screen bg-sv-fondo font-sans text-sv-navy-800 antialiased scroll-smooth pb-20 sm:pb-0">
-        @include('firm.partials.reading-thread')
         @include('firm.partials.header')
 
         <section class="panel-textura text-white pt-32 pb-20 md:py-32">
