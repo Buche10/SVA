@@ -4,7 +4,7 @@ Todo el contenido nuevo está en **borrador**. Se ve en local y en pruebas, con 
 
 ## Cómo ver los borradores
 
-- En local (`APP_ENV=local`) se ven siempre.
+- En local (`APP_ENV=local`) y en pruebas se ven siempre.
 - En cualquier otro entorno: `MOSTRAR_BORRADORES=true` en el `.env`.
 - En producción no lo actives: publica pieza por pieza.
 

@@ -7,8 +7,8 @@
 | Cada pieza lleva 'estado' => 'borrador' o 'publicado'.
 |
 | - Los borradores se ven solo cuando MOSTRAR_BORRADORES es true. Por defecto
-|   es true fuera de producción y false en producción, así la firma puede
-|   revisarlos en local o en un entorno de prueba antes de publicarlos.
+|   es true en local y en pruebas, y false en cualquier otro entorno, así la
+|   firma puede revisarlos antes de publicarlos.
 | - Para publicar una pieza: revisar el texto, confirmar el autor y la fecha, y
 |   cambiar 'estado' a 'publicado'.
 |
@@ -17,7 +17,9 @@
 */
 
 return [
-    'mostrar_borradores' => (bool) env('MOSTRAR_BORRADORES', env('APP_ENV', 'production') !== 'production'),
+    // Solo en local y en pruebas por defecto: cualquier otro entorno (incluida
+    // producción con un APP_ENV inesperado) los oculta salvo MOSTRAR_BORRADORES=true.
+    'mostrar_borradores' => (bool) env('MOSTRAR_BORRADORES', in_array(env('APP_ENV', 'production'), ['local', 'testing'], true)),
 
     /*
     | Desarrollo completo de las páginas de área (resources/content/areas/{url_slug}.md).
