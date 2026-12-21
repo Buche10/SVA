@@ -31,9 +31,13 @@ class HomePageTest extends TestCase
         $this->assertStringContainsString('<link rel="canonical" href="https://svaconsultores.com/">', $html);
         $this->assertStringContainsString('id="contacto"', $html);
         $this->assertStringContainsString('aria-label="Acciones rápidas"', $html);
-        $this->assertStringContainsString('/branding/clients/el-sagrario', $html);
+        foreach (['el-sagrario', 'sac', 'chimg', 'menntun', 'cebi'] as $logo) {
+            $this->assertStringContainsString("/branding/clients/mono/{$logo}", $html);
+        }
+        $this->assertStringNotContainsString('/branding/team/', substr($html, strpos($html, '<body'), strpos($html, 'id="clientes"') - strpos($html, '<body')), 'La portada no debe mostrar fotos antes de los clientes.');
         $this->assertStringContainsString('alt="Cooperativa El Sagrario"', $html);
-        $this->assertStringContainsString('<div id="reading-thread" class="reading-thread" aria-hidden="true">', $html);
+        $this->assertStringNotContainsString('reading-thread', $html);
+        $this->assertStringNotContainsString('franja-mov', $html);
         $this->assertStringNotContainsString('lg:block', $html);
         $this->assertMatchesRegularExpression('/<h2[^>]*class="[^"]*display-md[^"]*"[^>]*>.*?LOPDP/s', $html);
         $this->assertMatchesRegularExpression('/<script type="module" src="[^"]*app-[^"]*\.js"/', $html);
@@ -44,9 +48,7 @@ class HomePageTest extends TestCase
         $this->assertStringContainsString('href="'.route('labor-calculator').'"', $html);
 
         $appCss = file_get_contents(resource_path('css/app.css'));
-        $this->assertStringContainsString('.reading-thread { display: none; }', $appCss);
-        $this->assertMatchesRegularExpression('/@media\s*\(min-width:\s*1280px\)\s*\{[^}]*html\.js\s+\.reading-thread/s', $appCss);
-        $this->assertStringNotContainsString("classList.remove('hidden')", file_get_contents(resource_path('js/reading-thread.js')));
+        $this->assertStringNotContainsString('reading-thread', $appCss);
 
         foreach ([
             ['01', 'Áreas de práctica'],
@@ -60,9 +62,6 @@ class HomePageTest extends TestCase
             $this->assertStringContainsString($label, $html);
         }
 
-        $progressJs = resource_path('js/progress.js');
-        $this->assertFileExists($progressJs);
-        $this->assertStringContainsString('export function progress(', file_get_contents($progressJs));
 
         foreach (['<form', '_token', 'name="email"', 'Diagnóstico LOPDP', 'Agendar diagnóstico'] as $forbidden) {
             $this->assertStringNotContainsString($forbidden, $html);

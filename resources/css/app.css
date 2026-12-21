@@ -75,40 +75,12 @@ html.js [data-reveal].is-visible {
     translate: 0 0;
 }
 
-.reading-thread { display: none; }
-@media (min-width: 1280px) {
-    html.js .reading-thread {
-        display: block;
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: max(16px, calc((100vw - 72rem) / 2 - 32px));
-        width: 1px;
-        background: theme('colors.sv-filete');
-        pointer-events: none;
-        z-index: 30;
-    }
-}
-
-#reading-thread-fill {
-    height: calc(var(--progreso, 0) * 100%);
-}
-
-#reading-thread-dot {
-    top: calc(var(--progreso, 0) * 100%);
-}
-
 #site-header.is-compact {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
 }
 
-/* ---- Energía visual: franja en movimiento, chat de WhatsApp y pulso del botón ---- */
-
-.franja-mov {
-    display: flex;
-    width: max-content;
-}
+/* ---- Energía visual: chat de WhatsApp y pulso del botón ---- */
 
 .chat-fondo {
     background-color: #efe7de;
@@ -117,19 +89,6 @@ html.js [data-reveal].is-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .franja-mov {
-        animation: franja 38s linear infinite;
-    }
-
-    .franja-mov:hover {
-        animation-play-state: paused;
-    }
-
-    @keyframes franja {
-        from { transform: translateX(0); }
-        to { transform: translateX(-50%); }
-    }
-
     /* Los mensajes se ven siempre; solo se animan cuando el bloque entra en pantalla con JS activo. */
     html.js [data-reveal]:not(.is-visible) .chat-msg {
         opacity: 0;
@@ -206,3 +165,9 @@ html.js [data-reveal].is-visible {
 .prosa ul { list-style: disc; padding-left: 1.25rem; }
 .prosa li + li { margin-top: 0.5em; }
 .prosa code { font-size: 0.9em; background: theme('colors.sv-fondo'); padding: 0.1em 0.35em; border-radius: 2px; }
+
+/* Anillo de avance del panel de portada: se dibuja al cargar. */
+@media (prefers-reduced-motion: no-preference) {
+    .hero-anillo { animation: anillo 1.6s ease-out 0.3s both; }
+    @keyframes anillo { from { stroke-dasharray: 0 100; } }
+}

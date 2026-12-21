@@ -3,7 +3,7 @@
     <section id="clientes" class="bg-sv-fondo border-y border-sv-filete py-14 scroll-mt-20">
         <div class="mx-auto max-w-6xl px-6 text-center">
             <p class="text-sv-bronce-texto font-semibold tracking-[0.2em] uppercase text-xs mb-8">CONFÍAN EN NOSOTROS</p>
-            <div class="flex flex-wrap justify-center items-center gap-x-14 gap-y-8">
+            <div class="flex flex-wrap justify-center items-center gap-x-12 md:gap-x-16 gap-y-10">
                 @foreach ($firm['clients'] as $client)
                     @if (empty($client['logo']))
                         <div class="text-center">
@@ -31,7 +31,7 @@
                                  width="{{ $width }}"
                                  height="{{ $height }}"
                                  loading="lazy"
-                                 class="h-12 md:h-16 w-auto object-contain transition hover:scale-105" />
+                                 class="h-10 md:h-14 w-auto max-w-[180px] md:max-w-[220px] object-contain opacity-80 hover:opacity-100 transition" />
                         </picture>
                     </div>
                 @endforeach

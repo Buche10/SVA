@@ -26,7 +26,6 @@ class ContenidoTest extends TestCase
         $home = $this->get('/')->getContent();
         $this->assertStringNotContainsString('Borrador', $home);
         $this->assertStringNotContainsString('id="planes"', $home);
-        $this->assertStringNotContainsString('Ferretería Chim', $home);
         $this->assertStringNotContainsString('Observatorio', $home);
 
         $area = $this->get('/areas/proteccion-de-datos-lopdp')->getContent();
@@ -55,7 +54,7 @@ class ContenidoTest extends TestCase
         $home = $this->get('/')->getContent();
         $this->assertStringContainsString('id="planes"', $home);
         $this->assertStringContainsString('id="observatorio"', $home);
-        $this->assertStringContainsString('Ferretería Chim', $home);
+        $this->assertStringContainsString('Iguala Empresarial', $home);
         $this->assertStringContainsString('Borrador', $home);
     }
 

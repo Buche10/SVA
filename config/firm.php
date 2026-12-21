@@ -246,28 +246,32 @@ return [
     ],
 
     'clients' => [
+        // Logos en un solo color (azul marino) generados desde los originales de
+        // resources/branding-src/clients/ con resources/branding-src/clients/monocromo.py.
         [
             'name' => 'Cooperativa El Sagrario',
-            'logo' => '/branding/clients/el-sagrario.png',
+            'logo' => '/branding/clients/mono/el-sagrario.png',
             'estado' => 'publicado',
         ],
-        // Aceptaron aparecer (confirmado el 2026-12-20). Falta su logo oficial y
-        // confirmar cómo se escribe el nombre. Mientras 'logo' sea null se muestra
-        // el nombre como texto; mientras sea 'borrador' no sale en producción.
         [
             'name' => 'Cooperativa SAC',
-            'logo' => null,
-            'estado' => 'borrador',
+            'logo' => '/branding/clients/mono/sac.png',
+            'estado' => 'publicado',
         ],
         [
-            'name' => 'Ferretería Chim',
-            'logo' => null,
-            'estado' => 'borrador',
+            'name' => 'Mega Ferretero Chimg Importadores',
+            'logo' => '/branding/clients/mono/chimg.png',
+            'estado' => 'publicado',
         ],
         [
-            'name' => 'Ognifer',
-            'logo' => null,
-            'estado' => 'borrador',
+            'name' => 'Menntun Instituto Superior Tecnológico',
+            'logo' => '/branding/clients/mono/menntun.png',
+            'estado' => 'publicado',
+        ],
+        [
+            'name' => 'CEBI',
+            'logo' => '/branding/clients/mono/cebi.png',
+            'estado' => 'publicado',
         ],
     ],
 
