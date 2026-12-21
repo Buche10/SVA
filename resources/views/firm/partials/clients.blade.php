@@ -22,7 +22,7 @@
                                  width="{{ $width }}"
                                  height="{{ $height }}"
                                  loading="lazy"
-                                 class="h-10 md:h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 group-focus-within:grayscale-0 group-focus-within:opacity-100 transition" />
+                                 class="h-12 md:h-16 w-auto object-contain transition hover:scale-105" />
                         </picture>
                     </div>
                 @endforeach

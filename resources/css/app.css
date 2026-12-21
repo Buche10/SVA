@@ -41,7 +41,7 @@
         background-color: #141d33;
         background-image:
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
-            radial-gradient(circle at 18% 20%, rgba(180, 147, 114, 0.12), transparent 55%),
+            radial-gradient(circle at 18% 20%, rgba(232, 177, 48, 0.16), transparent 55%),
             radial-gradient(circle at 85% 80%, #1e2b45, transparent 60%);
     }
 
@@ -101,6 +101,80 @@ html.js [data-reveal].is-visible {
 #site-header.is-compact {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+}
+
+/* ---- Energía visual: franja en movimiento, chat de WhatsApp y pulso del botón ---- */
+
+.franja-mov {
+    display: flex;
+    width: max-content;
+}
+
+.chat-fondo {
+    background-color: #efe7de;
+    background-image: radial-gradient(rgba(7, 94, 84, 0.07) 1px, transparent 1px);
+    background-size: 14px 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .franja-mov {
+        animation: franja 38s linear infinite;
+    }
+
+    .franja-mov:hover {
+        animation-play-state: paused;
+    }
+
+    @keyframes franja {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    /* Los mensajes se ven siempre; solo se animan cuando el bloque entra en pantalla con JS activo. */
+    html.js [data-reveal]:not(.is-visible) .chat-msg {
+        opacity: 0;
+    }
+
+    html.js [data-reveal].is-visible .chat-msg {
+        animation: chat-entra 0.45s ease both;
+        animation-delay: var(--chat-delay, 0s);
+    }
+
+    @keyframes chat-entra {
+        from { opacity: 0; transform: translateY(10px) scale(0.97); }
+        to { opacity: 1; transform: none; }
+    }
+
+    .chat-escribiendo span {
+        animation: escribiendo 1.2s ease-in-out infinite;
+    }
+
+    .chat-escribiendo span:nth-child(2) { animation-delay: 0.15s; }
+    .chat-escribiendo span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes escribiendo {
+        0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+        30% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    .wa-pulso {
+        position: relative;
+    }
+
+    .wa-pulso::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+        animation: wa-pulso 2.4s ease-out infinite;
+        pointer-events: none;
+    }
+
+    @keyframes wa-pulso {
+        0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+        70%, 100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

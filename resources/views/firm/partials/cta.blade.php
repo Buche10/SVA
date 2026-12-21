@@ -1,5 +1,5 @@
 <!-- Llamado final -->
-<section class="bg-sv-bronce text-sv-navy-800 py-16">
+<section class="bg-sv-oro text-sv-navy-900 py-16 md:py-20">
     <div class="mx-auto max-w-6xl px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <h2 class="display-md text-sv-navy-800">
             ¿Su empresa ya cumple la <em class="italic">LOPDP</em>?

@@ -17,7 +17,7 @@
                     $isDark = $index === 1;
                 @endphp
                 <div data-reveal class="rounded-tarjeta p-8 md:p-10 {{ $isDark ? 'panel-textura text-white' : 'bg-sv-fondo border border-sv-filete text-sv-navy-800' }}">
-                    <p class="text-xs font-semibold tracking-[0.2em] uppercase {{ $isDark ? 'text-sv-bronce' : 'text-sv-bronce-texto' }}">
+                    <p class="text-xs font-semibold tracking-[0.2em] uppercase {{ $isDark ? 'text-sv-oro' : 'text-sv-bronce-texto' }}">
                         {{ $block['eyebrow'] }}
                     </p>
                     <h3 class="font-serif text-3xl font-medium mt-3 {{ $isDark ? 'text-white' : 'text-sv-navy-800' }}">
