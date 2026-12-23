@@ -26,7 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->append(UseCloudflareClientIp::class);
 
-        // El sitio es solo de lectura: no tiene formularios con sesión ni inicio de sesión.
+        // El sitio no usa sesión: los formularios privados van por enlace y su panel por autenticación HTTP.
         // Sin estos middleware no se envía ninguna cookie (ni de sesión ni XSRF-TOKEN),
         // que es lo que declara la política de cookies (/cookies).
         $middleware->web(remove: [

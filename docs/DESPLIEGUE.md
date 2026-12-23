@@ -44,7 +44,7 @@ Para que funcione en ambos casos, `bootstrap/app.php` confía en los rangos priv
 
 ## Contacto
 
-El sitio no tiene formulario; el contacto es por WhatsApp. La tabla `leads` se conserva con el historial.
+El sitio no tiene formulario de contacto público; el contacto es por WhatsApp. La tabla `leads` se conserva con el historial.
 
 ## IndexNow (aviso a buscadores tras desplegar)
 
@@ -65,3 +65,15 @@ No lo agregues a `docker/entrypoint.sh`: el entrypoint se ejecuta en cada reinic
 
 - Si `APP_URL` no empieza por `https://` o apunta a `localhost` / `127.0.0.1`, el comando termina con código `1` sin enviar ninguna petición.
 - Si IndexNow responde con un error HTTP o falla la conexión, el comando informa el error con código `1`, pero el despliegue ya quedó publicado.
+
+## Formularios privados
+
+Se llenan solo con un enlace de invitación (`/formularios/...`), no aparecen en el menú ni en el sitemap y piden a los buscadores no indexarlos. Se administran en `/gestion-formularios`.
+
+1. En Coolify agrega `FORMULARIOS_CLAVE` con una contraseña larga y única (mínimo 16 caracteres) y vuelve a desplegar. Sin ella, el panel responde 404.
+2. Entra a `/gestion-formularios`: el usuario puede ser cualquiera; la contraseña es `FORMULARIOS_CLAVE`.
+3. Carga el archivo `.json` del formulario, crea un enlace por empresa y compártelo.
+
+- **Este repositorio es público:** no subas aquí los archivos `.json` de los formularios ni respuestas. El formato está descrito en `app/Support/DefinicionFormulario.php`.
+- Preguntas, nombres, enlaces y respuestas se guardan cifrados con `APP_KEY`. Si esa clave se pierde o cambia, no se pueden recuperar: consérvala junto con las copias de seguridad de PostgreSQL.
+- nginx no registra las direcciones `/formularios/...`. Si activas el registro de accesos de Traefik, exclúyelas también.

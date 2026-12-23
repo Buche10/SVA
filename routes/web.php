@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\FormularioController;
+use App\Http\Controllers\GestionFormulariosController;
+use App\Http\Middleware\ClaveGestion;
+use App\Http\Middleware\PaginaPrivada;
 use App\Support\CalculadoraLaboral;
 use App\Support\Contenido;
 use App\Support\FirmContent;
@@ -218,3 +222,22 @@ Route::get('/sitemap.xml', function () {
         'Content-Type' => 'application/xml; charset=UTF-8',
     ]);
 })->name('sitemap');
+
+// Formularios privados: solo se abren con un enlace de invitación. No van en el menú ni en el sitemap.
+Route::middleware([PaginaPrivada::class, 'throttle:60,1'])->group(function () {
+    Route::get('/formularios/{token}', [FormularioController::class, 'ver'])->where('token', '[A-Za-z0-9]{48}')->name('formulario');
+    Route::post('/formularios/{token}', [FormularioController::class, 'guardar'])->where('token', '[A-Za-z0-9]{48}');
+});
+
+Route::middleware([PaginaPrivada::class, ClaveGestion::class])
+    ->prefix('gestion-formularios')->name('gestion.')->controller(GestionFormulariosController::class)
+    ->group(function () {
+        Route::get('/', 'inicio')->name('inicio');
+        Route::post('/', 'crear');
+        Route::get('/{formulario}', 'formulario')->whereNumber('formulario')->name('formulario');
+        Route::get('/{formulario}/csv', 'csv')->whereNumber('formulario')->name('csv');
+        Route::post('/{formulario}/invitar', 'invitar')->whereNumber('formulario')->name('invitar');
+        Route::post('/{formulario}/eliminar', 'eliminar')->whereNumber('formulario')->name('eliminar');
+        Route::get('/enlaces/{invitacion}', 'respuestas')->whereNumber('invitacion')->name('respuestas');
+        Route::post('/enlaces/{invitacion}', 'cambiar')->whereNumber('invitacion')->name('cambiar');
+    });
