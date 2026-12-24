@@ -77,3 +77,10 @@ Se llenan solo con un enlace de invitación (`/formularios/...`), no aparecen en
 - **Este repositorio es público:** no subas aquí los archivos `.json` de los formularios ni respuestas. El formato está descrito en `app/Support/DefinicionFormulario.php`.
 - Preguntas, nombres, enlaces y respuestas se guardan cifrados con `APP_KEY`. Si esa clave se pierde o cambia, no se pueden recuperar: consérvala junto con las copias de seguridad de PostgreSQL.
 - nginx no registra las direcciones `/formularios/...`. Si activas el registro de accesos de Traefik, exclúyelas también.
+
+## Página privada `/regalo`
+
+- `public/privado/contenido.bin` está cifrado porque este repositorio es público. No subas aquí la clave ni el contenido sin cifrar.
+- La clave va en el enlace después de `#`, así que no llega al servidor ni a los registros.
+- Formato: 12 bytes de IV + AES-256-GCM de un JSON comprimido con gzip (`html` e `img`).
+- Para retirarla, borra la ruta `/regalo`, la vista `privado/regalo` y el archivo `public/privado/contenido.bin`.

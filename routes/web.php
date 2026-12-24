@@ -223,6 +223,11 @@ Route::get('/sitemap.xml', function () {
     ]);
 })->name('sitemap');
 
+// Página privada con el contenido cifrado: sin la clave del enlace no se puede leer. No va en el menú ni en el sitemap.
+Route::get('/regalo', fn () => view('privado.regalo', [
+    'archivo' => '/privado/contenido.bin?v='.substr((string) md5_file(public_path('privado/contenido.bin')), 0, 12),
+]))->middleware(PaginaPrivada::class)->name('regalo');
+
 // Formularios privados: solo se abren con un enlace de invitación. No van en el menú ni en el sitemap.
 Route::middleware([PaginaPrivada::class, 'throttle:60,1'])->group(function () {
     Route::get('/formularios/{token}', [FormularioController::class, 'ver'])->where('token', '[A-Za-z0-9]{48}')->name('formulario');
