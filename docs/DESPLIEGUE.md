@@ -84,3 +84,10 @@ Se llenan solo con un enlace de invitación (`/formularios/...`), no aparecen en
 - La clave va en el enlace después de `#`, así que no llega al servidor ni a los registros.
 - Formato: 12 bytes de IV + AES-256-GCM de un JSON comprimido con gzip (`html` e `img`).
 - Para retirarla, borra la ruta `/regalo`, la vista `privado/regalo` y el archivo `public/privado/contenido.bin`.
+
+## Votación en vivo `/votar`
+
+- El anfitrión abre una sala desde `/regalo`; la gente entra con el QR o con el código en `/votar` y vota desde su celular.
+- No usa WebSocket ni otro servicio: los navegadores consultan el estado cada segundo a PHP y PostgreSQL.
+- Las preguntas las envía el anfitrión y se guardan cifradas; **no las subas a este repositorio**. Tampoco la clave que abre salas (aquí solo está su huella, en `config/votacion.php`).
+- Una sala deja de responder a las 48 horas y se elimina la próxima vez que alguien entra a `/votar` o abre otra sala. El anfitrión también puede borrarla al terminar.

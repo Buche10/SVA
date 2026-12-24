@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\FormularioController;
 use App\Http\Controllers\GestionFormulariosController;
+use App\Http\Controllers\VotacionController;
 use App\Http\Middleware\ClaveGestion;
 use App\Http\Middleware\PaginaPrivada;
 use App\Support\CalculadoraLaboral;
@@ -227,6 +228,20 @@ Route::get('/sitemap.xml', function () {
 Route::get('/regalo', fn () => view('privado.regalo', [
     'archivo' => '/privado/contenido.bin?v='.substr((string) md5_file(public_path('privado/contenido.bin')), 0, 12),
 ]))->middleware(PaginaPrivada::class)->name('regalo');
+
+// Votación en vivo: la sala se abre con una clave y la gente entra con el código o el QR. No va en el menú ni en el sitemap.
+Route::middleware(PaginaPrivada::class)->prefix('votar')->name('votar.')->controller(VotacionController::class)->group(function () {
+    Route::post('/sala', 'crear')->middleware('throttle:20,1,votar-sala')->name('crear');
+    Route::get('/{codigo?}', 'pagina')->where('codigo', '[A-Za-z0-9]{6}')->name('pagina');
+    Route::where(['codigo' => '[A-Za-z0-9]{6}'])->group(function () {
+        // El límite es amplio porque en una reunión todos salen por la misma IP.
+        Route::post('/{codigo}/entrar', 'entrar')->middleware('throttle:120,1,votar-entrar')->name('entrar');
+        Route::get('/{codigo}/estado', 'estado')->name('estado');
+        Route::post('/{codigo}/voto', 'votar')->name('voto');
+        Route::post('/{codigo}/control', 'controlar')->name('control');
+        Route::delete('/{codigo}', 'borrar')->name('borrar');
+    });
+});
 
 // Formularios privados: solo se abren con un enlace de invitación. No van en el menú ni en el sitemap.
 Route::middleware([PaginaPrivada::class, 'throttle:60,1'])->group(function () {
