@@ -82,7 +82,7 @@ Se llenan solo con un enlace de invitación (`/formularios/...`), no aparecen en
 
 - `public/privado/contenido.bin` está cifrado porque este repositorio es público. No subas aquí la clave ni el contenido sin cifrar.
 - La clave va en el enlace después de `#`, así que no llega al servidor ni a los registros.
-- Formato: 12 bytes de IV + AES-256-GCM de un JSON comprimido con gzip (`html` e `img`).
+- Formato: 12 bytes de IV + AES-256-GCM de: 4 bytes con el largo de un JSON (`html` e `img` con tipo, posición y tamaño), el JSON y las imágenes seguidas.
 - Para retirarla, borra la ruta `/regalo`, la vista `privado/regalo` y el archivo `public/privado/contenido.bin`.
 
 ## Votación en vivo `/votar`
